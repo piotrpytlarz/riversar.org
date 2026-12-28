@@ -3,6 +3,18 @@ const DOWNLOAD_META: Record<string, { contentType: string; filename: string }> =
     contentType: "text/csv; charset=utf-8",
     filename: "walidacja-historyczna.csv",
   },
+  "/downloads/wisla-pulapki-2023-2026.csv": {
+    contentType: "text/csv; charset=utf-8",
+    filename: "wisla-pulapki-2023-2026.csv",
+  },
+  "/downloads/wisla-pulapki-2023-2026.geojson": {
+    contentType: "application/geo+json; charset=utf-8",
+    filename: "wisla-pulapki-2023-2026.geojson",
+  },
+  "/downloads/wisla-pulapki-sar.gpx": {
+    contentType: "application/gpx+xml; charset=utf-8",
+    filename: "wisla-pulapki-sar.gpx",
+  },
 };
 
 // Wspólny skrypt motywu obu stron. Test sprawdza jego skrót.
@@ -82,6 +94,11 @@ export default {
 
       if (url.pathname === "/mapy" || url.pathname === "/mapy.html") {
         const headers = new Headers({ Location: "/mapy/" });
+        applyPrivacyAndSecurityHeaders(headers);
+        return new Response(null, { status: 308, headers });
+      }
+      if (url.pathname === "/wisla" || url.pathname === "/wisla.html") {
+        const headers = new Headers({ Location: "/wisla/" });
         applyPrivacyAndSecurityHeaders(headers);
         return new Response(null, { status: 308, headers });
       }

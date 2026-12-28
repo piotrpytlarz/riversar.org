@@ -11,6 +11,12 @@
 !/assets/data/history.js
 !/assets/data/operations.js
 !/assets/data/validation.json
+!/assets/data/wisla-sentinel2.js
+!/assets/maps/
+/assets/maps/*
+!/assets/maps/wisla-batymetria-prog-cm.png
+!/assets/maps/wisla-czestosc-zalania-210.png
+!/assets/maps/wisla-pulapki-20230529-0603.png
 !/assets/model-page.js
 !/assets/rsar-core.js
 !/assets/rsar-engine.js
@@ -23,9 +29,14 @@
 !/assets/vendor/source-sans-3-latin-ext-wght-normal.woff2
 !/assets/vendor/source-sans-3-latin-wght-normal.woff2
 !/assets/vendor/source-sans-LICENSE.txt
+!/assets/wisla.css
+!/assets/wisla.js
 !/downloads/
 /downloads/*
 !/downloads/walidacja-historyczna.csv
+!/downloads/wisla-pulapki-2023-2026.csv
+!/downloads/wisla-pulapki-2023-2026.geojson
+!/downloads/wisla-pulapki-sar.gpx
 !/index.html
 !/manifest.webmanifest
 !/mapy/
@@ -33,6 +44,9 @@
 !/mapy/index.html
 !/robots.txt
 !/sw.js
+!/wisla/
+/wisla/*
+!/wisla/index.html
 
 # Te wykluczenia zachowujemy również przy rozbudowie listy.
 .local-only/
@@ -52,6 +66,7 @@ wynik_nowe.json
 odczyt1.json
 odczyt2.json
 zebrane_fala1/
+dane-sentinel2-wisla-2023-2026/
 output/
 outputs/
 odczyt2-125/
@@ -86,6 +101,6 @@ assets/data/river-*
 assets/data/backtest.js
 assets/data/nowy-test.js
 assets/sim-data.js
-downloads/*.gpx
-downloads/*.geojson
+downloads/river-sar-*.gpx
+downloads/river-sar-*.geojson
 downloads/river-sar-*.csv

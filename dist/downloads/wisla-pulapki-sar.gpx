@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="RiverSAR Sentinel-2 210-Cube Trap Analyzer" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Wisła km 515.6-558.6: Pułapki okna wypłynięcia 29.05-03.06.2023 (audyt 210 scen 2023-2026)</name>
+  </metadata>
+  <wpt lat="52.364998" lon="20.903511">
+    <name>PW-001 km530.7 (98pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 800 m2 (odcięta woda: 800 m2) | Próg wynurzenia: 127 cm Bulwary | Zalanie 2023-26: 25.3% | NDVI 23-&gt;26: 0.43-&gt;0.85</desc>
+  </wpt>
+  <wpt lat="52.370860" lon="20.899644">
+    <name>PW-002 km531.6 (90pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 26%) | Pow: 10000 m2 (odcięta woda: 10000 m2) | Próg wynurzenia: 34 cm Bulwary | Zalanie 2023-26: 73.1% | NDVI 23-&gt;26: 0.36-&gt;0.53</desc>
+  </wpt>
+  <wpt lat="52.367888" lon="20.901634">
+    <name>PW-003 km531.1 (90pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 20%) | Pow: 7600 m2 (odcięta woda: 5600 m2) | Próg wynurzenia: 92 cm Bulwary | Zalanie 2023-26: 45.1% | NDVI 23-&gt;26: 0.38-&gt;0.67</desc>
+  </wpt>
+  <wpt lat="52.421918" lon="20.696926">
+    <name>PW-004 km548.6 (90pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 28%) | Pow: 400 m2 (odcięta woda: 400 m2) | Próg wynurzenia: 133 cm Bulwary | Zalanie 2023-26: 40.1% | NDVI 23-&gt;26: 0.4-&gt;0.69</desc>
+  </wpt>
+  <wpt lat="52.421559" lon="20.697223">
+    <name>PW-005 km548.6 (90pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 21%) | Pow: 400 m2 (odcięta woda: 400 m2) | Próg wynurzenia: 133 cm Bulwary | Zalanie 2023-26: 28.9% | NDVI 23-&gt;26: 0.51-&gt;0.81</desc>
+  </wpt>
+  <wpt lat="52.297257" lon="20.985918">
+    <name>PW-006 km520.0 (89pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 1700 m2 (odcięta woda: 1700 m2) | Próg wynurzenia: 127 cm Bulwary | Zalanie 2023-26: 26.6% | NDVI 23-&gt;26: 0.12-&gt;0.38</desc>
+  </wpt>
+  <wpt lat="52.381783" lon="20.868499">
+    <name>PW-007 km534.3 (87pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 25%) | Pow: 31000 m2 (odcięta woda: 28300 m2) | Próg wynurzenia: 47 cm Bulwary | Zalanie 2023-26: 60.2% | NDVI 23-&gt;26: 0.26-&gt;0.59</desc>
+  </wpt>
+  <wpt lat="52.363834" lon="20.915282">
+    <name>PW-008 km530.5 (86pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 17%) | Pow: 1100 m2 (odcięta woda: 800 m2) | Próg wynurzenia: 74 cm Bulwary | Zalanie 2023-26: 34.3% | NDVI 23-&gt;26: 0.25-&gt;0.25</desc>
+  </wpt>
+  <wpt lat="52.416291" lon="20.700470">
+    <name>PW-009 km547.9 (85pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 15200 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 131 cm Bulwary | Zalanie 2023-26: 21.6% | NDVI 23-&gt;26: 0.14-&gt;0.32</desc>
+  </wpt>
+  <wpt lat="52.391309" lon="20.803679">
+    <name>PW-010 km539.8 (85pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + nadbudowana piaskiem (+20 cm) po wezbraniach 2024 | Pow: 14800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 133 cm Bulwary | Zalanie 2023-26: 22.5% | NDVI 23-&gt;26: 0.12-&gt;0.1</desc>
+  </wpt>
+  <wpt lat="52.342266" lon="20.921958">
+    <name>PW-011 km527.7 (85pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 1200 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 136 cm Bulwary | Zalanie 2023-26: 19.1% | NDVI 23-&gt;26: 0.25-&gt;0.46</desc>
+  </wpt>
+  <wpt lat="52.415481" lon="20.702781">
+    <name>PW-012 km547.7 (85pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 10000 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 130 cm Bulwary | Zalanie 2023-26: 23.9% | NDVI 23-&gt;26: 0.11-&gt;0.28</desc>
+  </wpt>
+  <wpt lat="52.376337" lon="20.824729">
+    <name>PW-013 km537.4 (85pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 130 cm Bulwary | Zalanie 2023-26: 18.0% | NDVI 23-&gt;26: 0.21-&gt;0.48</desc>
+  </wpt>
+  <wpt lat="52.393457" lon="20.793158">
+    <name>PW-014 km540.7 (84pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + nadbudowana piaskiem (+60 cm) po wezbraniach 2024 | Pow: 6400 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 129 cm Bulwary | Zalanie 2023-26: 20.7% | NDVI 23-&gt;26: 0.16-&gt;0.13</desc>
+  </wpt>
+  <wpt lat="52.391677" lon="20.802350">
+    <name>PW-015 km540.0 (84pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + nadbudowana piaskiem (+182 cm) po wezbraniach 2024 | Pow: 2800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 134 cm Bulwary | Zalanie 2023-26: 16.0% | NDVI 23-&gt;26: 0.13-&gt;0.09</desc>
+  </wpt>
+  <wpt lat="52.427188" lon="20.646690">
+    <name>PW-016 km552.6 (83pkt)</name>
+    <desc>Strefa spowolnienia i szwu wodnego ujścia Narwi (Modlin/Kazuń) | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 140 cm Bulwary | Zalanie 2023-26: 19.6% | NDVI 23-&gt;26: 0.18-&gt;0.43</desc>
+  </wpt>
+  <wpt lat="52.370108" lon="20.908756">
+    <name>PW-017 km531.2 (83pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 700 m2 (odcięta woda: 100 m2) | Próg wynurzenia: 118 cm Bulwary | Zalanie 2023-26: 18.8% | NDVI 23-&gt;26: 0.25-&gt;0.42</desc>
+  </wpt>
+  <wpt lat="52.336873" lon="20.923533">
+    <name>PW-018 km527.0 (83pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 1200 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 133 cm Bulwary | Zalanie 2023-26: 19.1% | NDVI 23-&gt;26: 0.51-&gt;0.82</desc>
+  </wpt>
+  <wpt lat="52.291128" lon="20.985017">
+    <name>PW-019 km519.8 (82pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 8100 m2 (odcięta woda: 100 m2) | Próg wynurzenia: 118 cm Bulwary | Zalanie 2023-26: 20.5% | NDVI 23-&gt;26: 0.17-&gt;0.43</desc>
+  </wpt>
+  <wpt lat="52.414971" lon="20.627328">
+    <name>PW-020 km554.4 (82pkt)</name>
+    <desc>Strefa spowolnienia i szwu wodnego ujścia Narwi (Modlin/Kazuń) | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 7600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 128 cm Bulwary | Zalanie 2023-26: 18.1% | NDVI 23-&gt;26: 0.22-&gt;0.66</desc>
+  </wpt>
+  <wpt lat="52.364460" lon="20.904394">
+    <name>PW-021 km530.6 (82pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 132 cm Bulwary | Zalanie 2023-26: 23.6% | NDVI 23-&gt;26: 0.55-&gt;0.81</desc>
+  </wpt>
+  <wpt lat="52.344512" lon="20.919850">
+    <name>PW-022 km528.0 (82pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 95% przy H&lt;=112 cm) | Pow: 400 m2 (odcięta woda: 400 m2) | Próg wynurzenia: 18 cm Bulwary | Zalanie 2023-26: 94.2% | NDVI 23-&gt;26: 0.14-&gt;0.01</desc>
+  </wpt>
+  <wpt lat="52.289887" lon="20.986782">
+    <name>PW-023 km519.5 (82pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 2600 m2 (odcięta woda: 100 m2) | Próg wynurzenia: 133 cm Bulwary | Zalanie 2023-26: 20.0% | NDVI 23-&gt;26: 0.19-&gt;0.52</desc>
+  </wpt>
+  <wpt lat="52.415765" lon="20.620953">
+    <name>PW-024 km554.7 (81pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 1600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 127 cm Bulwary | Zalanie 2023-26: 24.4% | NDVI 23-&gt;26: 0.2-&gt;0.78</desc>
+  </wpt>
+  <wpt lat="52.362271" lon="20.914552">
+    <name>PW-025 km530.4 (80pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 2800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 124 cm Bulwary | Zalanie 2023-26: 20.1% | NDVI 23-&gt;26: 0.17-&gt;0.22</desc>
+  </wpt>
+  <wpt lat="52.291257" lon="20.982898">
+    <name>PW-026 km519.9 (80pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + zarośnięta młodą wierzbą/szuwarem 2024–2026 (niewidoczna z łodzi i drona!) | Pow: 700 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 105 cm Bulwary | Zalanie 2023-26: 24.5% | NDVI 23-&gt;26: 0.17-&gt;0.5</desc>
+  </wpt>
+  <wpt lat="52.354084" lon="20.914767">
+    <name>PW-027 km529.1 (80pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | NIGDY NIEROZMYTA + nadbudowana piaskiem (+92 cm) po wezbraniach 2024 | Pow: 1600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 132 cm Bulwary | Zalanie 2023-26: 17.4% | NDVI 23-&gt;26: 0.13-&gt;0.16</desc>
+  </wpt>
+  <wpt lat="52.400187" lon="20.777091">
+    <name>PW-028 km542.0 (79pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 1000 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 132 cm Bulwary | Zalanie 2023-26: 22.6% | NDVI 23-&gt;26: 0.2-&gt;0.31</desc>
+  </wpt>
+  <wpt lat="52.322943" lon="20.931627">
+    <name>PW-029 km525.2 (79pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + nadbudowana piaskiem (+18 cm) po wezbraniach 2024 | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 138 cm Bulwary | Zalanie 2023-26: 21.7% | NDVI 23-&gt;26: 0.5-&gt;0.74</desc>
+  </wpt>
+  <wpt lat="52.420295" lon="20.616163">
+    <name>PW-030 km555.2 (77pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA — stabilna zatoka/łacha o nienaruszonym progu 2023–2026 | Pow: 16400 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 124 cm Bulwary | Zalanie 2023-26: 23.4% | NDVI 23-&gt;26: 0.13-&gt;0.24</desc>
+  </wpt>
+  <wpt lat="52.405320" lon="20.745049">
+    <name>PW-031 km544.5 (77pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 13%) | Pow: 5800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 122 cm Bulwary | Zalanie 2023-26: 26.1% | NDVI 23-&gt;26: 0.17-&gt;0.25</desc>
+  </wpt>
+  <wpt lat="52.423359" lon="20.606182">
+    <name>PW-032 km556.1 (74pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | NIGDY NIEROZMYTA + nadbudowana piaskiem (+71 cm) po wezbraniach 2024 | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 102 cm Bulwary | Zalanie 2023-26: 26.3% | NDVI 23-&gt;26: 0.38-&gt;0.16</desc>
+  </wpt>
+  <wpt lat="52.384175" lon="20.814458">
+    <name>PW-033 km538.6 (74pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 20% przy H&lt;=112 cm) | Pow: 17200 m2 (odcięta woda: 1200 m2) | Próg wynurzenia: 112 cm Bulwary | Zalanie 2023-26: 32.6% | NDVI 23-&gt;26: 0.22-&gt;0.37</desc>
+  </wpt>
+  <wpt lat="52.296643" lon="20.982609">
+    <name>PW-034 km520.2 (74pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 32% przy H&lt;=112 cm) | Pow: 12000 m2 (odcięta woda: 10800 m2) | Próg wynurzenia: 42 cm Bulwary | Zalanie 2023-26: 58.7% | NDVI 23-&gt;26: 0.47-&gt;0.63</desc>
+  </wpt>
+  <wpt lat="52.295432" lon="20.981671">
+    <name>PW-035 km520.2 (72pkt)</name>
+    <desc>Odcięta zatoka / martwa odnoga (zamknięty basen stojącej wody 29.05–03.06) | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 77% przy H&lt;=112 cm) | Pow: 2000 m2 (odcięta woda: 1200 m2) | Próg wynurzenia: 18 cm Bulwary | Zalanie 2023-26: 85.7% | NDVI 23-&gt;26: 0.39-&gt;0.31</desc>
+  </wpt>
+  <wpt lat="52.379508" lon="20.851032">
+    <name>PW-036 km535.6 (72pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Częściowo przebudowana brzegowo (rdzeń przetrwał, podmycie obrzeży 12%) | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 133 cm Bulwary | Zalanie 2023-26: 19.3% | NDVI 23-&gt;26: 0.33-&gt;0.63</desc>
+  </wpt>
+  <wpt lat="52.431368" lon="20.676093">
+    <name>PW-037 km550.6 (72pkt)</name>
+    <desc>Klatka międzyostrogowa (OST-19, 166 m) wynurzona 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 19% przy H&lt;=112 cm) | Pow: 6000 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 130 cm Bulwary | Zalanie 2023-26: 29.8% | NDVI 23-&gt;26: 0.16-&gt;0.44</desc>
+  </wpt>
+  <wpt lat="52.373917" lon="20.894973">
+    <name>PW-038 km532.3 (70pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 20% przy H&lt;=112 cm) | Pow: 27500 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 199 cm Bulwary | Zalanie 2023-26: 29.8% | NDVI 23-&gt;26: 0.83-&gt;0.8</desc>
+  </wpt>
+  <wpt lat="52.406246" lon="20.742509">
+    <name>PW-039 km544.6 (70pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 45% przy H&lt;=112 cm) | Pow: 18100 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 64 cm Bulwary | Zalanie 2023-26: 50.7% | NDVI 23-&gt;26: 0.1-&gt;0.15</desc>
+  </wpt>
+  <wpt lat="52.431776" lon="20.674913">
+    <name>PW-040 km550.7 (70pkt)</name>
+    <desc>Klatka międzyostrogowa (OST-19, 151 m) wynurzona 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 38% przy H&lt;=112 cm) | Pow: 1000 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 130 cm Bulwary | Zalanie 2023-26: 45.0% | NDVI 23-&gt;26: 0.1-&gt;0.34</desc>
+  </wpt>
+  <wpt lat="52.374432" lon="20.895834">
+    <name>PW-041 km532.3 (69pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 12% przy H&lt;=112 cm) | Pow: 6400 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 142 cm Bulwary | Zalanie 2023-26: 23.8% | NDVI 23-&gt;26: 0.61-&gt;0.75</desc>
+  </wpt>
+  <wpt lat="52.376318" lon="20.894001">
+    <name>PW-042 km532.5 (69pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 25% przy H&lt;=112 cm) | Pow: 5600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 186 cm Bulwary | Zalanie 2023-26: 31.2% | NDVI 23-&gt;26: 0.83-&gt;0.78</desc>
+  </wpt>
+  <wpt lat="52.392858" lon="20.799896">
+    <name>PW-043 km540.2 (69pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 25% przy H&lt;=112 cm) | Pow: 4800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 140 cm Bulwary | Zalanie 2023-26: 33.3% | NDVI 23-&gt;26: 0.11-&gt;0.15</desc>
+  </wpt>
+  <wpt lat="52.316225" lon="20.939686">
+    <name>PW-044 km524.2 (68pkt)</name>
+    <desc>Klatka międzyostrogowa (OST-07, 60 m) wynurzona 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 67% przy H&lt;=112 cm) | Pow: 1100 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 20 cm Bulwary | Zalanie 2023-26: 70.5% | NDVI 23-&gt;26: 0.51-&gt;0.47</desc>
+  </wpt>
+  <wpt lat="52.394649" lon="20.791874">
+    <name>PW-045 km540.8 (68pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 58% przy H&lt;=112 cm) | Pow: 2000 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 122 cm Bulwary | Zalanie 2023-26: 61.0% | NDVI 23-&gt;26: 0.18-&gt;0.2</desc>
+  </wpt>
+  <wpt lat="52.394252" lon="20.791052">
+    <name>PW-046 km540.9 (68pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 12% przy H&lt;=112 cm) | Pow: 2000 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 133 cm Bulwary | Zalanie 2023-26: 24.3% | NDVI 23-&gt;26: 0.28-&gt;0.44</desc>
+  </wpt>
+  <wpt lat="52.378010" lon="20.877040">
+    <name>PW-047 km533.7 (67pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 76% przy H&lt;=112 cm) | Pow: 1200 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 18 cm Bulwary | Zalanie 2023-26: 76.0% | NDVI 23-&gt;26: 0.57-&gt;0.37</desc>
+  </wpt>
+  <wpt lat="52.392027" lon="20.804700">
+    <name>PW-048 km539.8 (67pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 80% przy H&lt;=112 cm) | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 28 cm Bulwary | Zalanie 2023-26: 77.7% | NDVI 23-&gt;26: 0.14-&gt;0.13</desc>
+  </wpt>
+  <wpt lat="52.378196" lon="20.883356">
+    <name>PW-049 km533.3 (67pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 63% przy H&lt;=112 cm) | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 26 cm Bulwary | Zalanie 2023-26: 65.9% | NDVI 23-&gt;26: 0.58-&gt;0.5</desc>
+  </wpt>
+  <wpt lat="52.378018" lon="20.884826">
+    <name>PW-050 km533.2 (67pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 67% przy H&lt;=112 cm) | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 26 cm Bulwary | Zalanie 2023-26: 68.2% | NDVI 23-&gt;26: 0.57-&gt;0.5</desc>
+  </wpt>
+  <wpt lat="52.366617" lon="20.903655">
+    <name>PW-051 km530.9 (67pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 21% przy H&lt;=112 cm) | Pow: 800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 116 cm Bulwary | Zalanie 2023-26: 32.0% | NDVI 23-&gt;26: 0.58-&gt;0.57</desc>
+  </wpt>
+  <wpt lat="52.430760" lon="20.674950">
+    <name>PW-052 km550.6 (66pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 25% przy H&lt;=112 cm) | Pow: 2400 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 144 cm Bulwary | Zalanie 2023-26: 32.2% | NDVI 23-&gt;26: 0.38-&gt;0.56</desc>
+  </wpt>
+  <wpt lat="52.427850" lon="20.589720">
+    <name>PW-053 km557.4 (66pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 19% przy H&lt;=112 cm) | Pow: 53600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 124 cm Bulwary | Zalanie 2023-26: 30.5% | NDVI 23-&gt;26: 0.13-&gt;0.22</desc>
+  </wpt>
+  <wpt lat="52.377524" lon="20.831858">
+    <name>PW-054 km537.0 (66pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 45% przy H&lt;=112 cm) | Pow: 11200 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 82 cm Bulwary | Zalanie 2023-26: 51.3% | NDVI 23-&gt;26: 0.13-&gt;0.37</desc>
+  </wpt>
+  <wpt lat="52.405486" lon="20.758951">
+    <name>PW-055 km543.5 (66pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 95% przy H&lt;=112 cm) | Pow: 8800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 18 cm Bulwary | Zalanie 2023-26: 87.8% | NDVI 23-&gt;26: 0.1-&gt;-0.02</desc>
+  </wpt>
+  <wpt lat="52.414505" lon="20.705916">
+    <name>PW-056 km547.5 (66pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 20% przy H&lt;=112 cm) | Pow: 8000 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 112 cm Bulwary | Zalanie 2023-26: 32.1% | NDVI 23-&gt;26: 0.09-&gt;0.13</desc>
+  </wpt>
+  <wpt lat="52.380134" lon="20.889007">
+    <name>PW-057 km532.9 (65pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 34% przy H&lt;=112 cm) | Pow: 4800 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 158 cm Bulwary | Zalanie 2023-26: 42.1% | NDVI 23-&gt;26: 0.69-&gt;0.63</desc>
+  </wpt>
+  <wpt lat="52.427646" lon="20.648217">
+    <name>PW-058 km552.5 (65pkt)</name>
+    <desc>Strefa spowolnienia i szwu wodnego ujścia Narwi (Modlin/Kazuń) | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 22% przy H&lt;=112 cm) | Pow: 700 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 130 cm Bulwary | Zalanie 2023-26: 30.9% | NDVI 23-&gt;26: 0.54-&gt;0.64</desc>
+  </wpt>
+  <wpt lat="52.402199" lon="20.767713">
+    <name>PW-059 km542.8 (65pkt)</name>
+    <desc>Śródkorytowy przewał / rozwidlenie za kępą wynurzone 29.05–03.06 | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 31% przy H&lt;=112 cm) | Pow: 3600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 126 cm Bulwary | Zalanie 2023-26: 40.1% | NDVI 23-&gt;26: 0.13-&gt;0.43</desc>
+  </wpt>
+  <wpt lat="52.382183" lon="20.875330">
+    <name>PW-060 km533.8 (65pkt)</name>
+    <desc>Boczna rynna / zatoka przybrzeżna odcięta przy spadku 143 -&gt; 112 cm | Rozmyta w 2024–2026 (aktywny nurt główny wciął się w pułapkę: 24% przy H&lt;=112 cm) | Pow: 3600 m2 (odcięta woda: 0 m2) | Próg wynurzenia: 135 cm Bulwary | Zalanie 2023-26: 35.7% | NDVI 23-&gt;26: 0.63-&gt;0.72</desc>
+  </wpt>
+</gpx>

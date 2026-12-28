@@ -10,12 +10,12 @@
   <link rel="preload" href="/assets/vendor/source-sans-3-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="manifest" href="/manifest.webmanifest" />
   <title>River-SAR 2.0 · Model poszukiwań w rzece</title>
-  <link rel="stylesheet" href="/assets/validation-map.css?v=28" />
+  <link rel="stylesheet" href="/assets/validation-map.css?v=29" />
   <script>
     // Zapisany motyw włącza się przed wczytaniem stylów, żeby strona nie mignęła w motywie systemu.
     try { var t = localStorage.getItem("rsar-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
   </script>
-  <link rel="stylesheet" href="/assets/base.css?v=28" />
+  <link rel="stylesheet" href="/assets/base.css?v=29" />
 </head>
 <body data-part="model">
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -28,6 +28,7 @@
       <nav class="parts" aria-label="Części serwisu">
         <a href="/" aria-current="page">Model ogólny</a>
         <a href="/mapy/">Atlas rzek</a>
+        <a href="/wisla/">Teledetekcja Wisły</a>
         <a href="#dane">Dane i metodologia</a>
       </nav>
       <button id="themeBtn" type="button" class="theme-btn no-print">Motyw ciemny</button>
@@ -332,8 +333,9 @@
           <p>Połączenie daty, miejsca i odległości może pozwolić na rozpoznanie osoby nawet po usunięciu nazwiska. Dlatego wyniki wszystkich testów publikujemy zbiorczo. Nie udostępniamy opisów zdarzeń, ich współrzędnych ani prognoz dla pojedynczych spraw.</p>
           <div class="btn-row">
             <a href="/downloads/walidacja-historyczna.csv" class="btn" download>Etapy I i II · pokrycie odcinków (CSV)</a>
-            <a href="/assets/data/validation.json?v=28" class="btn" download>Ślepy test w 7 krajach · agregaty JSON</a>
+            <a href="/assets/data/validation.json?v=29" class="btn" download>Ślepy test w 7 krajach · agregaty JSON</a>
             <a href="/mapy/" class="btn">Otwórz atlas rzek</a>
+            <a href="/wisla/" class="btn">Teledetekcja Wisły (Sentinel-2)</a>
           </div>
           <p class="small muted">Plik GPX w kalkulatorze powstaje w przeglądarce z wybranych przez Ciebie warunków i przebiegu koryta. Zawiera orientacyjne punkty odcinków modelu.</p>
           <p class="small muted" style="margin-top:0.75rem;" id="pwaStatus" role="status">Sprawdzanie pracy bez sieci…</p>
@@ -345,17 +347,17 @@
   <footer class="site-foot">
     <div class="wrap">
       <div>River-SAR (od ang. search and rescue, poszukiwanie i ratownictwo), wersja robocza. Strona nie jest indeksowana przez wyszukiwarki.</div>
-      <div><a href="/mapy/">Atlas rzek</a> · <a href="#dane">Dane i metodologia</a></div>
+      <div><a href="/mapy/">Atlas rzek</a> · <a href="/wisla/">Teledetekcja Wisły</a> · <a href="#dane">Dane i metodologia</a></div>
     </div>
   </footer>
 
-  <script src="/assets/data/operations.js?v=28"></script>
-  <script src="/assets/data/history.js?v=28"></script>
-  <script src="/assets/rsar-core.js?v=28"></script>
-  <script src="/assets/rsar-engine.js?v=28"></script>
-  <script src="/assets/model-page.js?v=28"></script>
-  <script src="/assets/validation-geography.js?v=28"></script>
-  <script src="/assets/validation-map.js?v=28"></script>
-  <script src="/assets/validation.js?v=28"></script>
+  <script src="/assets/data/operations.js?v=29"></script>
+  <script src="/assets/data/history.js?v=29"></script>
+  <script src="/assets/rsar-core.js?v=29"></script>
+  <script src="/assets/rsar-engine.js?v=29"></script>
+  <script src="/assets/model-page.js?v=29"></script>
+  <script src="/assets/validation-geography.js?v=29"></script>
+  <script src="/assets/validation-map.js?v=29"></script>
+  <script src="/assets/validation.js?v=29"></script>
 </body>
 </html>

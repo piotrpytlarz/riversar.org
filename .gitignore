@@ -28,6 +28,12 @@
 !/dist/assets/data/history.js
 !/dist/assets/data/operations.js
 !/dist/assets/data/validation.json
+!/dist/assets/data/wisla-sentinel2.js
+!/dist/assets/maps/
+/dist/assets/maps/*
+!/dist/assets/maps/wisla-batymetria-prog-cm.png
+!/dist/assets/maps/wisla-czestosc-zalania-210.png
+!/dist/assets/maps/wisla-pulapki-20230529-0603.png
 !/dist/assets/model-page.js
 !/dist/assets/rsar-core.js
 !/dist/assets/rsar-engine-2.1.js
@@ -41,9 +47,14 @@
 !/dist/assets/vendor/source-sans-3-latin-ext-wght-normal.woff2
 !/dist/assets/vendor/source-sans-3-latin-wght-normal.woff2
 !/dist/assets/vendor/source-sans-LICENSE.txt
+!/dist/assets/wisla.css
+!/dist/assets/wisla.js
 !/dist/downloads/
 /dist/downloads/*
 !/dist/downloads/walidacja-historyczna.csv
+!/dist/downloads/wisla-pulapki-2023-2026.csv
+!/dist/downloads/wisla-pulapki-2023-2026.geojson
+!/dist/downloads/wisla-pulapki-sar.gpx
 !/dist/index.html
 !/dist/manifest.webmanifest
 !/dist/mapy/
@@ -51,6 +62,9 @@
 !/dist/mapy/index.html
 !/dist/robots.txt
 !/dist/sw.js
+!/dist/wisla/
+/dist/wisla/*
+!/dist/wisla/index.html
 !/package-lock.json
 !/package.json
 !/scripts/
@@ -92,6 +106,7 @@ wynik_nowe.json
 odczyt1.json
 odczyt2.json
 zebrane_fala1/
+dane-sentinel2-wisla-2023-2026/
 output/
 outputs/
 odczyt2-125/

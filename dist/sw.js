@@ -1,13 +1,21 @@
 // River-SAR • wydanie zbiorcze. Zasoby nowego pakietu są zapisywane jako całość.
-const ASSET_VER = "28";
+const ASSET_VER = "29";
 const APP_CACHE = "river-sar-app-v" + ASSET_VER;
 const v = file => "/assets/" + file + "?v=" + ASSET_VER;
 const PUBLIC_ROUTES = [
-  "/", "/mapy/", "/manifest.webmanifest", "/downloads/walidacja-historyczna.csv",
+  "/", "/mapy/", "/wisla/", "/manifest.webmanifest",
+  "/downloads/walidacja-historyczna.csv",
+  "/downloads/wisla-pulapki-2023-2026.csv",
+  "/downloads/wisla-pulapki-2023-2026.geojson",
+  "/downloads/wisla-pulapki-sar.gpx",
   v("base.css"), v("rsar-core.js"), v("rsar-engine.js"), v("model-page.js"),
-  v("data/operations.js"), v("data/history.js"), v("data/validation.json"),
+  v("data/operations.js"), v("data/history.js"), v("data/validation.json"), v("data/wisla-sentinel2.js"),
   v("validation.js"), v("validation-map.css"), v("validation-map.js"), v("validation-geography.js"),
   v("atlas.js"), v("atlas.css"),
+  v("wisla.js"), v("wisla.css"),
+  v("maps/wisla-pulapki-20230529-0603.png"),
+  v("maps/wisla-batymetria-prog-cm.png"),
+  v("maps/wisla-czestosc-zalania-210.png"),
   "/assets/vendor/source-sans-3-latin-wght-normal.woff2",
   "/assets/vendor/source-sans-3-latin-ext-wght-normal.woff2"
 ];

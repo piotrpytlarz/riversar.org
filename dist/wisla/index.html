@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0c2d40" />
+  <link rel="preload" href="/assets/vendor/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/vendor/source-sans-3-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Teledetekcja Wisły · Batymetria 10 m, pułapki korytowe i taktyka SAR</title>
+  <script>
+    // Zapisany motyw włącza się przed wczytaniem stylów, żeby strona nie mignęła w motywie systemu.
+    try { var t = localStorage.getItem("rsar-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/base.css?v=29" />
+  <link rel="stylesheet" href="/assets/wisla.css?v=29" />
+</head>
+<body data-part="wisla">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="River-SAR, strona główna">
+        <svg viewBox="0 0 42 38" width="40" height="36" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 11C16 11 14 2 25 7S35 11 39 10M3 20C16 20 14 11 25 16S35 20 39 19M3 29C16 29 14 20 25 25S35 29 39 28"/>
+        </svg>River-SAR</a>
+      <nav class="parts" aria-label="Części serwisu">
+        <a href="/">Model ogólny</a>
+        <a href="/mapy/">Atlas rzek</a>
+        <a href="/wisla/" aria-current="page">Teledetekcja Wisły</a>
+        <a href="/#dane">Dane i metodologia</a>
+      </nav>
+      <button id="themeBtn" type="button" class="theme-btn no-print">Motyw ciemny</button>
+    </div>
+  </header>
+
+  <nav class="sec-nav no-print" aria-label="Sekcje studium Wisły">
+    <div class="wrap">
+      <a href="#synteza">Synteza 210 scen</a>
+      <a href="#mapa-pulapek">Mapa 93 pułapek</a>
+      <a href="#batymetria">Batymetria 10 m</a>
+      <a href="#planer-100m">Planer co 100 m</a>
+      <a href="#katalog-gps">Katalog i pliki GIS</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <noscript><p class="note note-stop" style="margin-top:1rem;">Do obsługi interaktywnej mapy pułapek, symulatora batymetrii i planera co 100 m wymagana jest obsługa JavaScript. Pliki GIS/CSV możesz pobrać bezpośrednio w sekcji katalogu u dołu strony.</p></noscript>
+
+    <!-- ============ 1. SYNTEZA ============ -->
+    <section id="synteza" class="section">
+      <div class="wisla-hero">
+        <div>
+          <p class="kicker">Studium hydro-geomorfologiczne SAR · Sentinel-2 L2A (2023–2026)</p>
+          <h1>Teledetekcja koryta Wisły i taktyka poszukiwań</h1>
+          <p class="lead">Model ogólny wyznacza kilometrowy przedział poszukiwań wzdłuż rzeki, lecz wewnątrz roztokowego koryta o zatrzymaniu obiektu decyduje mikro-geomorfologia: odcinane odnogi za kępami, klatki międzyostrogowe, przewały piaszczyste i strefy cofki. Z pełnej serii <strong>210 użytecznych kostek 6-pasmowych Sentinel-2 (10 m/px)</strong> wyznaczono empiryczną batymetrię progów wynurzenia i trwałość pułapek na 43-kilometrowym odcinku <strong>Most Gdański (km 515,6) → Modlin / Kazuń / Zakroczym (km 558,6)</strong>.</p>
+        </div>
+        <div class="note">
+          <h3>Od przedziału kilometrów do celu 10 × 10 m</h3>
+          <p class="small">Analiza obejmuje wyłącznie fizyczną morfologię koryta i pomiary wodowskazowe IMGW-PIB (Warszawa-Bulwary, zero <code>75,168 m n.p.m.</code>). Nie zawiera danych osobowych ani rekordów indywidualnych zdarzeń.</p>
+        </div>
+      </div>
+
+      <div class="stats" style="margin-top:0.75rem;">
+        <div class="stat">
+          <div class="stat-label">Kostka satelitarna (2023–2026)</div>
+          <div class="stat-value"><span id="kpiScenes">210</span> <small>scen 10 m</small></div>
+          <div class="stat-note">wyłonione z 705 przelotów kafelka 34UDD (6 pasm L2A)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Zmapowane dno aktywne</div>
+          <div class="stat-value">745,0 <small>ha łach</small></div>
+          <div class="stat-note">+ 1 213,3 ha stałego nurtu (zalanie ≥ 90%)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pułapki fali opadającej (143 → 112 cm)</div>
+          <div class="stat-value"><span id="kpiTrapsTotal">93</span> <small>(50,98 ha)</small></div>
+          <div class="stat-note">w tym 13 zamkniętych basenów stojącej wody (6,47 ha)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Nigdy nierozmyte (2023–2026)</div>
+          <div class="stat-value"><span id="kpiNeverWashed">24</span> <small>(25,8%)</small></div>
+          <div class="stat-note">9 zarośniętych wierzbą · 6 nadbudowanych piaskiem · 9 stabilnych</div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.5rem;">Hydrogram referencyjnej fali opadającej (27.05 – 11.06.2023 · IMGW Warszawa-Bulwary)</h3>
+      <p class="prose small muted">Spadek stanu wody z <code>160 cm</code> (przepływ <code>683 m³/s</code>) do <code>112 cm</code> (<code>474 m³/s</code>) w ciągu siedmiu dób stanowi klasyczny mechanizm pułapkowy rzeki roztokowej: boczne rynny i zatoki międzyostrogowe aktywne na wejściu tracą łączność z nurtem głównym dokładnie w oknie wypływania (<code>29.05 – 03.06</code>, spadek o <code>31 cm</code>).</p>
+      <div class="hydro-strip" id="hydroStrip"></div>
+    </section>
+
+    <!-- ============ 2. MAPA 93 PUŁAPEK ============ -->
+    <section id="mapa-pulapek" class="section">
+      <p class="kicker">Selekcja celów terenowych · Audyt 118 niżówek (2024–2026)</p>
+      <h2>Mapa pułapek okna odcinania i ich przetrwanie po 4 latach</h2>
+      <p class="prose">Przebadanie spójności topologicznej (8-sąsiedztwo względem aktywnego nurtu głównego) na 118 bezchmurnych scenach niżówkowych (<code>H ≤ 112 cm</code>) z lat 2024–2026 pozwala odrzucić <strong>61 stref (65,6%)</strong>, które migrujący nurt Wisły już rozmył, i skupić zespoły poszukiwawcze na <strong>24 pułapkach nigdy nierozmytych przez główny nurt</strong> oraz <strong>8 wielkich basenach odciętych</strong> o zachowanym rdzeniu.</p>
+
+      <div class="panel" style="margin-top:1rem;">
+        <div class="wisla-toolbar no-print">
+          <div class="seg" role="group" aria-label="Filtr trwałości pułapek" id="trapFilterGroup">
+            <button type="button" data-flt="NW" aria-pressed="true">Nigdy nierozmyte (24)</button>
+            <button type="button" data-flt="WILLOW" aria-pressed="false">Zarośnięte — psy/piesze (9)</button>
+            <button type="button" data-flt="SAND" aria-pressed="false">Nadbudowane — sonda/GPR (6)</button>
+            <button type="button" data-flt="POOL" aria-pressed="false">Odcięte baseny wodne (13)</button>
+            <button type="button" data-flt="ALL" aria-pressed="false">Wszystkie (93)</button>
+          </div>
+
+          <div class="seg" role="group" aria-label="Przybliżenie odcinka Wisły" id="reachZoomGroup">
+            <button type="button" data-reach="ALL" aria-pressed="true">Całość (km 515–559)</button>
+            <button type="button" data-reach="WAW" aria-pressed="false">Warszawa (515–529)</button>
+            <button type="button" data-reach="LOM" aria-pressed="false">Łomianki–Czosnów (529–543)</button>
+            <button type="button" data-reach="MOD" aria-pressed="false">Secymin–Modlin (543–559)</button>
+          </div>
+        </div>
+
+        <div class="stage-bar no-print" style="margin-top:0.75rem;">
+          <label for="mapStageSlider">
+            <span>Stan Warszawa-Bulwary:</span>
+            <input id="mapStageSlider" type="range" min="20" max="230" value="112" />
+            <span id="mapStageVal" class="stage-val">112 cm</span>
+          </label>
+          <div class="preset-pills" role="group" aria-label="Stany referencyjne">
+            <button type="button" class="pill-btn stage-preset" data-h="160" aria-pressed="false">27.05 (160)</button>
+            <button type="button" class="pill-btn stage-preset" data-h="143" aria-pressed="false">29.05 (143)</button>
+            <button type="button" class="pill-btn stage-preset" data-h="112" aria-pressed="true">03.06 (112)</button>
+            <button type="button" class="pill-btn stage-preset" data-h="73" aria-pressed="false">11.06 (73)</button>
+            <button type="button" class="pill-btn stage-preset" data-h="26" aria-pressed="false">Min 2025 (26)</button>
+          </div>
+          <button type="button" id="liveImgwStageBtn" class="btn" style="min-height:2.2rem;padding:0.35rem 0.75rem;font-size:0.86rem;">Ustaw bieżący stan IMGW</button>
+          <span id="liveImgwBadge" class="small muted" role="status"></span>
+        </div>
+
+        <div class="wisla-map-grid">
+          <div>
+            <div class="canvas-box">
+              <canvas id="wislaMapCanvas" height="400" aria-label="Interaktywna mapa wektorowa 93 pułapek korytowych Wisły od Mostu Gdańskiego do Zakroczymia"></canvas>
+            </div>
+            <div class="trap-legend" aria-label="Legenda klas przetrwania">
+              <span><i class="dot dot-willow"></i>Nigdy nierozmyta + zarośnięta wierzbą (9)</span>
+              <span><i class="dot dot-sand"></i>Nigdy nierozmyta + nadbudowana piaskiem (6)</span>
+              <span><i class="dot dot-stable"></i>Nigdy nierozmyta stabilna (9)</span>
+              <span><i class="dot dot-reworked"></i>Częściowo przebudowany basen (8)</span>
+              <span><i class="dot dot-washed"></i>Rozmyta przez nurt w 2024–2026 (61)</span>
+            </div>
+          </div>
+
+          <div class="panel" id="trapInspector" aria-live="polite">
+            <p class="kicker" style="margin-bottom:0.25rem;">Inspektor strefy</p>
+            <h3 id="inspTitle">PW-001 · km 530,70</h3>
+            <div id="inspBadgeWrap" style="margin-bottom:0.5rem;"></div>
+            <p class="small" id="inspMech"></p>
+            <p class="small muted" id="inspSurv"></p>
+            <dl class="inspector-kv" id="inspKv"></dl>
+            <div class="btn-row no-print">
+              <button type="button" id="copyTrapGpsBtn" class="btn">Kopiuj współrzędne GPS</button>
+              <button type="button" id="exportSingleGpxBtn" class="btn">Pobierz punkt GPX</button>
+            </div>
+            <p id="copyTrapMsg" class="small" style="margin-top:0.4rem;color:var(--good-ink);" role="status" hidden>Skopiowano współrzędne do schowka.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. BATYMETRIA 10 M I CZĘSTOŚĆ ZALANIA ============ -->
+    <section id="batymetria" class="section">
+      <p class="kicker">Empiryczna batymetria płycizn · Rozdzielczość 10 × 10 m</p>
+      <h2>Krzywa częstości zalania (0–100%) i profil progów wynurzenia</h2>
+      <p class="prose">Im przy wyższym stanie wodowskazu Warszawa-Bulwary dany piksel koryta przechodzi z wody w odsłonięty piasek, tym wyżej leży jego dno (<code>H* [cm]</code>). Porównanie progów wynurzenia z roku 2023 z latami 2025–2026 (<code>ΔH*</code>) ujawnia miejsca pogrzebane pod nowym odsypem piaszczystym po wezbraniach z 2024 r. (np. lewy brzeg pod Czosnowem <code>km 539,8–540,7</code>: nadbudowa od <code>+20</code> do <code>+182 cm</code>).</p>
+
+      <div class="panel" style="margin-top:1rem;">
+        <div class="wisla-toolbar">
+          <div>
+            <h3 style="margin-bottom:0.15rem;">Profil podłużny wynurzania łach i pułapek (km 515,6 → 558,6, krok 500 m)</h3>
+            <p class="small muted" style="margin:0;">Złote pasmo oznacza okno odcinania <code>143 → 112 cm</code>; przerywana linia błękitna to wybrany wyżej poziom lustra wody (<strong id="profStageLabel" class="mono">112 cm</strong>). Kliknij punkt pułapki na wykresie, aby otworzyć ją w inspektorze.</p>
+          </div>
+          <div id="profEmergenceStats" class="mono small" style="font-weight:650;"></div>
+        </div>
+        <div class="canvas-box" style="margin-top:0.75rem;">
+          <canvas id="bathyProfileCanvas" height="260" aria-label="Profil podłużny progów wynurzenia łach i pułapek Wisły od km 515,6 do km 558,6"></canvas>
+        </div>
+      </div>
+
+      <div class="panel raster-viewer">
+        <div class="wisla-toolbar no-print">
+          <div>
+            <h3 style="margin-bottom:0.1rem;">Rastry teledetekcyjne 10 m/px z pełnej kostki 210 dat (3170 × 1978 px, EPSG:32634)</h3>
+            <p class="small muted" id="rasterCaption" style="margin:0;">Mapa pułapek okna 29.05–03.06.2023: różowy = odcięte baseny stojącej wody (P1), pomarańczowy = wynurzone przewały (P2), zielone okręgi = strefy nigdy nierozmyte 2023–2026.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Wybór mapy rastrowej 10 m" id="rasterSwitchGroup">
+            <button type="button" data-img="/assets/maps/wisla-pulapki-20230529-0603.png?v=29" data-cap="Mapa pułapek okna 29.05–03.06.2023: różowy = odcięte baseny stojącej wody (P1), pomarańczowy = wynurzone przewały (P2), błękitny = domknięcie pookienne 03–08.06 (P3), zielone okręgi = główne strefy nigdy nierozmyte." aria-pressed="true">Pułapki 29.05–03.06</button>
+            <button type="button" data-img="/assets/maps/wisla-batymetria-prog-cm.png?v=29" data-cap="Empiryczna batymetria progów wynurzenia H* [cm Bulwary]: granat = stały rów głębokościowy (H* ≤ 26 cm), turkus/zieleń = płycizny niskiej wody (26–85 cm), żółć/pomarańcz = przewały średniej wody i okna 85–155 cm, brąz = wysokie łachy i kępy (> 155 cm)." aria-pressed="false">Batymetria H* [cm]</button>
+            <button type="button" data-img="/assets/maps/wisla-czestosc-zalania-210.png?v=29" data-cap="Krzywa częstości zalania każdego piksela 10 × 10 m w latach 2023–2026 (0–100% bezchmurnych i bezlodowych przelotów): granat = 94–100% (nurt stały), turkus = 70–94%, złoty = 25–70% (aktywne łachy piaszczyste), oliwkowy = 2–25% (terasa zalewowa)." aria-pressed="false">Częstość zalania 0–100%</button>
+          </div>
+        </div>
+        <figure class="raster-frame" style="margin-inline:0;">
+          <img id="rasterPreviewImg" src="/assets/maps/wisla-pulapki-20230529-0603.png?v=29" alt="Mapa rastrowa 10 m korytarza Wisły od Mostu Gdańskiego do Modlina i Zakroczymia" loading="lazy" width="3170" height="1978" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 4. PLANER TAKTYCZNY CO 100 M (KOOPMAN) ============ -->
+    <section id="planer-100m" class="section">
+      <p class="kicker">Alokacja sił na wodzie · Teoria poszukiwań Koopmana</p>
+      <h2>Planer taktyczny łodzi sonarowej co 100 metrów</h2>
+      <p class="prose">Gdy zespół SAR wchodzi do akcji po 6, 24 lub 72 godzinach z określonym budżetem czasu łodzi, płynięcie ze stałą prędkością aż do granicy <code>q90</code> marnuje czas na kilometrach o śladowej gęstości prawdopodobieństwa. Planer dzieli rzekę na <strong>600 pasów po 100 m</strong>, wylicza gęstość szansy z modelu <code>River-SAR</code> i rozdziela minuty pracy sonaru tak, aby zmaksymalizować łączną szansę wykrycia (POD), wskazując dokładny <strong>kilometr zawrócenia łodzi</strong>.</p>
+
+      <div class="panel" style="margin-top:1rem;">
+        <div class="koopman-controls no-print">
+          <label class="field"><span>Wejście zespołu SAR po</span>
+            <select id="kpTime">
+              <option value="6">6 godzinach</option>
+              <option value="12">12 godzinach</option>
+              <option value="24" selected>24 godzinach (1 doba)</option>
+              <option value="48">48 godzinach (2 doby)</option>
+              <option value="72">72 godzinach (3 doby)</option>
+              <option value="168">7 dobach</option>
+            </select>
+          </label>
+          <label class="field"><span>Temperatura wody</span>
+            <select id="kpTemp">
+              <option value="4">Zima (4 °C)</option>
+              <option value="12">Wiosna / jesień (12 °C)</option>
+              <option value="19" selected>Ciepła wiosna / lato (19 °C)</option>
+              <option value="23">Upalne lato (23 °C)</option>
+            </select>
+          </label>
+          <label class="field"><span>Wielkość rzeki / akwen</span>
+            <select id="kpRiver">
+              <option value="20">Mała rzeka (20 m³/s)</option>
+              <option value="100">Średnia rzeka (100 m³/s)</option>
+              <option value="600" selected>Duża rzeka — Wisła Warszawa (600 m³/s)</option>
+              <option value="zb">Zbiornik zaporowy (woda stojąca)</option>
+            </select>
+          </label>
+          <label class="field"><span>Budżet zasobów na zmianę</span>
+            <select id="kpBudget">
+              <option value="180">1 łódź sonaru · 3 godz. (180 min)</option>
+              <option value="360" selected>1 łódź sonaru · 6 godz. (360 min)</option>
+              <option value="720">2 łodzie · po 6 godz. (720 min)</option>
+              <option value="1440">Kampania 4 łodzi · 6 godz. (1440 min)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="wisla-toolbar no-print" style="margin-bottom:0.85rem;">
+          <div class="checks">
+            <label><input type="checkbox" id="kpCleared500" /> Strefa 0–500 m już sprawdzona sonarem/nurkami (80% POD)</label>
+            <label><input type="checkbox" id="kpWeir45" /> Stopień wodny / jaz na 4,5 km w dół rzeki</label>
+          </div>
+          <div class="btn-row">
+            <div class="seg" role="group" aria-label="Zakres osi kilometrów" id="kpZoomGroup">
+              <button type="button" data-zoom="3" aria-pressed="true">Zbliżenie 0–3 km</button>
+              <button type="button" data-zoom="auto" aria-pressed="false">Do punktu zawrócenia</button>
+            </div>
+            <div class="seg" role="group" aria-label="Wariant parametrów silnika" id="kpEngGroup">
+              <button type="button" data-eng="20" aria-pressed="true">Silnik 2.0</button>
+              <button type="button" data-eng="22" aria-pressed="false">Wariant 2.2 (zbiorniki)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" style="margin-bottom:0.85rem;">
+          <div class="stat">
+            <div class="stat-label">Płyń do i zawróć (Koopman)</div>
+            <div class="stat-value mono" id="kpStopOut">…</div>
+            <div class="stat-note" id="kpStopNote">optymalny zasięg zmiany</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Masa rozkładu w zasięgu / w 1. km</div>
+            <div class="stat-value mono" id="kpMassOut">…</div>
+            <div class="stat-note">udział w badanym odcinku</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Skumulowane stopniodoby i faza</div>
+            <div class="stat-value mono" id="kpRegimeOut">…</div>
+            <div class="stat-note" id="kpPodOut">…</div>
+          </div>
+        </div>
+
+        <div class="canvas-box" id="kpPlotWrap">
+          <canvas id="kpCanvas" height="290" aria-label="Wykres rozkładu prawdopodobieństwa i czasu pracy łodzi na kolejnych 100-metrowych odcinkach rzeki"></canvas>
+          <div id="kpTooltip" class="canvas-tooltip" hidden></div>
+        </div>
+        <p class="small muted" style="margin-top:0.55rem;">Niebieskie słupki pokazują prawdopodobieństwo obecności na danym odcinku <code>100 m</code> (oś lewa), pomarańczowa krzywa — optymalny czas skanowania tego pasa <code>100 m</code> w minutach (oś prawa), a pionowa linia czerwona — punkt zawrócenia łodzi w danej zmianie.</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. KATALOG 93 STREF I PLIKI DO POBRANIA ============ -->
+    <section id="katalog-gps" class="section">
+      <p class="kicker">Współrzędne terenowe WGS84 · Eksport GIS i GPS</p>
+      <h2>Katalog 93 pułapek korytowych i pliki do pobrania</h2>
+      <p class="prose">Każdy wiersz reprezentuje spójny poligon pikseli <code>10 × 10 m</code>, które miały aktywną łączność z nurtem głównym przed opadnięciem fali i uległy odcięciu bądź wynurzeniu przy przejściu ze stanu <code>143 cm</code> do <code>112 cm</code>. Kliknięcie wiersza zaznacza strefę na mapie wyżej.</p>
+
+      <div class="btn-row no-print" style="margin:1rem 0;">
+        <a href="/downloads/wisla-pulapki-sar.gpx" class="btn btn-primary" download>Pobierz punkty terenowe SAR (GPX)</a>
+        <a href="/downloads/wisla-pulapki-2023-2026.geojson" class="btn" download>Pobierz poligony z atrybutami (GeoJSON)</a>
+        <a href="/downloads/wisla-pulapki-2023-2026.csv" class="btn" download>Pobierz pełną tabelę 93 stref (CSV)</a>
+        <button type="button" id="exportFilteredGpxBtn" class="btn">Eksportuj aktualny filtr tabeli do GPX</button>
+      </div>
+
+      <div class="panel">
+        <div class="wisla-filter-bar no-print">
+          <label class="field"><span>Brzeg Wisły</span>
+            <select id="tblBankSelect">
+              <option value="ALL">Oba brzegi i środek koryta</option>
+              <option value="L">Lewy brzeg (SW — Żoliborz, Łomianki, Czosnów, Kazuń)</option>
+              <option value="P">Prawy brzeg (NE — Żerań, Jabłonna, Rajszew, Modlin)</option>
+            </select>
+          </label>
+          <label class="field"><span>Sortowanie tabeli</span>
+            <select id="tblSortSelect">
+              <option value="RANK">Priorytet taktyczny SAR (malejąco)</option>
+              <option value="KM">Kilometraż Wisły (515,6 → 558,6 km)</option>
+              <option value="AREA">Powierzchnia strefy (malejąco)</option>
+              <option value="DH">Nadbudowa dna piaskiem ΔH* (malejąco)</option>
+            </select>
+          </label>
+          <label class="field"><span>Szukaj (ID, km, mechanizm)</span>
+            <input type="search" id="tblSearchInput" placeholder="np. PW-020, 531, basen, wierzba…" />
+          </label>
+        </div>
+
+        <p class="small muted">Widoczne strefy: <strong id="tblCountOut">24</strong> z 93 (filtr główny zsynchronizowany z przełącznikiem nad mapą).</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela 93 pułapek korytowych Wisły">
+          <table class="wisla-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">km Wisły (+od Gdańskiego)</th>
+                <th scope="col">Brzeg (oś)</th>
+                <th scope="col">Pow. (basen P1)</th>
+                <th scope="col">Próg H* (ΔH*)</th>
+                <th scope="col">Zalanie 210 (nurt niżówki)</th>
+                <th scope="col">NDVI 23→26</th>
+                <th scope="col">Status po 210 scenach (2023–2026)</th>
+                <th scope="col">Współrzędne WGS84</th>
+              </tr>
+            </thead>
+            <tbody id="wislaTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cols cols-2" style="margin-top:1.25rem;">
+        <div class="panel">
+          <h3>Źródła danych teledetekcyjnych i hydrologicznych</h3>
+          <ul class="prose small" style="margin:0;padding-left:1.1rem;">
+            <li><strong>Zobrazowania satelitarne:</strong> Copernicus Sentinel-2 L2A (ESA / Element84 EarthSearch), kafelek <code>34UDD</code>, pasma <code>B02, B03, B04, B08, B11</code> oraz maska klasyfikacji sceny <code>SCL</code> sprowadzone bezstratnie do siatki <code>10 m/px</code> (<code>EPSG:32634</code>). Zawiera zmodyfikowane dane Copernicus Sentinel (2023–2026).</li>
+            <li><strong>Wodowskazy i przepływy:</strong> dane dobowe i operacyjne Instytutu Meteorologii i Gospodarki Wodnej – PIB (stacje <code>Warszawa-Bulwary 152210170</code> oraz <code>Modlin</code>), uzupełnione dla przełomu 2025/2026 krzywą konsumpcyjno-morfologiczną z Copernicus GloFAS v4 (<code>MedAE = 13,2 cm</code>).</li>
+            <li><strong>Oś kilometrażu i ostrogi:</strong> geometria pochodna OpenStreetMap (© autorzy OpenStreetMap, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a>).</li>
+          </ul>
+        </div>
+        <div class="note note-stop">
+          <h3>Zasady bezpieczeństwa prac terenowych</h3>
+          <p class="small">Odcięte odnogi, świeże odsypy piaszczyste i gęste zarośla wierzbowe międzywala Wisły zawierają grząskie namuły, podmyte skarpy oraz głębokie doły zaprądowe. Wszelkie działania w korycie i międzywalu mogą prowadzić wyłącznie przeszkolone i uprawnione służby ratownicze wyposażone w środki asekuracji wodnej. W nagłym zagrożeniu dzwoń pod <a href="tel:112"><strong>112</strong></a>.</p>
+          <p class="small muted" id="pwaStatus" role="status" style="margin-top:0.5rem;">Sprawdzanie pracy bez sieci…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>River-SAR · Teledetekcja koryta Wisły (km 515,6–558,6) · Dane Copernicus Sentinel-2, IMGW-PIB i OpenStreetMap (ODbL).</div>
+      <div><a href="/">Model ogólny</a> · <a href="/mapy/">Atlas rzek</a> · <a href="/#dane">Dane i metodologia</a></div>
+    </div>
+  </footer>
+
+  <script src="/assets/data/wisla-sentinel2.js?v=29"></script>
+  <script src="/assets/rsar-core.js?v=29"></script>
+  <script src="/assets/wisla.js?v=29"></script>
+</body>
+</html>

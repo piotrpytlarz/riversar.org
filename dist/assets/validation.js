@@ -195,7 +195,7 @@
   }
 
   overview();
-  fetch("/assets/data/validation.json?v=28")
+  fetch("/assets/data/validation.json?v=29")
     .then(response => {
       if (!response.ok) throw new Error("Brak statystyk");
       return response.json();

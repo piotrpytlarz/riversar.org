@@ -10,7 +10,8 @@ import { files, hashes, ignores } from '../scripts/publication.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const privateDirs = new Set([
-  '.local-only', 'prompty', 'model-pipeline', 'zebrane_fala1', 'odczyt2_wyniki', 'rozstrzygniecia_wyniki',
+  '.local-only', 'prompty', 'model-pipeline', 'dane-sentinel2-wisla-2023-2026',
+  'zebrane_fala1', 'odczyt2_wyniki', 'rozstrzygniecia_wyniki',
   'do_odczytu2', 'pobrane', 'pamiec_miejsc', 'output', 'outputs', 'odczyt2-125',
   'odzyskiwanie-odrzuconych', 'polska-odczyt2', '_archiwum', 'tmp', 'wnioski', 'studio-jobs',
   'research-articles', 'generated_images', '.wrangler', '.claude', 'node_modules',
@@ -46,7 +47,7 @@ function inspect(file, bytes) {
   if (digest && createHash('sha256').update(bytes).digest('hex') !== digest) {
     throw Error(file + ' — zmieniono zatwierdzony plik. Potrzebny przegląd danych.');
   }
-  if (digest && /\.woff2$/.test(file)) return;
+  if (digest && /\.(?:woff2|png)$/.test(file)) return;
   let text = utf8.decode(bytes);
   if (Object.hasOwn(ignores, file) && text !== ignores[file]) {
     throw Error(file + ' różni się od reguł z scripts/publication.mjs.');
@@ -62,7 +63,8 @@ function inspect(file, bytes) {
     throw Error(file + ' — pole rekordu indywidualnego.');
   }
   if (file.startsWith('dist/assets/vendor/') && digest) return;
-  if (digest && (file === 'dist/assets/data/operations.js' || file === 'dist/assets/validation-geography.js' ||
+  if (digest && (file === 'dist/assets/data/operations.js' || file === 'dist/assets/data/wisla-sentinel2.js' ||
+      file === 'dist/assets/validation-geography.js' || file.startsWith('dist/downloads/wisla-pulapki-') ||
       file.startsWith('tests/engine-') || file.startsWith('dist/assets/rsar-engine'))) return;
   if (file === 'scripts/validation-geography.py') text = text.replace(/\+proj=laea \+lat_0[=]50 \+lon_0[=]20 \+ellps=GRS80/, '');
   if (file === 'tests/worker.test.mjs') text = text.replace(/lon:\s"21\.0208"|lat:\s"52\.2472"/g, '');

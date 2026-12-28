@@ -231,5 +231,10 @@ test("Worker: wycofane trasy mają status 410 bez odczytu z ASSETS, a atlas ma j
       assert.equal(res.status,308);
       assert.equal(res.headers.get("Location"),"/mapy/");
     }
+    for (const path of ["/wisla","/wisla.html"]) {
+      const res = await h.call(path);
+      assert.equal(res.status,308);
+      assert.equal(res.headers.get("Location"),"/wisla/");
+    }
   } finally { h.restore(); }
 });

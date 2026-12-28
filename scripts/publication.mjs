@@ -15,7 +15,14 @@ export const hashes = {
   'dist/assets/data/operations.js': 'b3359f6f7f07d4d29e500137d5ca734ba6856c2a122a8e4646392d01d7d4843f',
   'dist/assets/data/history.js': '243366afb2d3177568064e519974c2e3a085d3ffa1b5e42e2438ace5c34abedb',
   'dist/assets/data/validation.json': '17ff898721b9f766094f6aa1661a9bbab1ea56684212b7b8ed37c9bb57488a9c',
+  'dist/assets/data/wisla-sentinel2.js': '6b006048fbed19a8cd74d910fe7f641568b7ce3680609866d1d3f727220c7150',
+  'dist/assets/maps/wisla-pulapki-20230529-0603.png': 'f4fac6f29b5a4ab80cb0968a295ad865a36aef63881f74da94a1b4773edc4f10',
+  'dist/assets/maps/wisla-batymetria-prog-cm.png': '9d3b65edcc60a4332d53a061606bf0a3b0afd6b1822ac658fc4f758a0e6d1122',
+  'dist/assets/maps/wisla-czestosc-zalania-210.png': '67b86fd612cc28aa03be7dda72d31f1fbeff738a301dc80e0b810cce048391b5',
   'dist/downloads/walidacja-historyczna.csv': '92c830604f9fb602157c8fcaae3d6ea81f4e6443c147e794ec9fdaf0533b71bd',
+  'dist/downloads/wisla-pulapki-2023-2026.csv': 'ffd2755f34732d6b0b8352e9c62440d030c5c49c5a9a898945f8cf18f57c19fc',
+  'dist/downloads/wisla-pulapki-2023-2026.geojson': '416c12349a6a8adfd789198a7c8f82ed9ce024eb8159336dc02a67ef46560795',
+  'dist/downloads/wisla-pulapki-sar.gpx': '2c00575318541427122a147654909c30ec2b2cedf69c600d49ef19e13fc2222a',
 };
 
 export const files = new Set([
@@ -29,9 +36,10 @@ export const files = new Set([
   'tests/site-data.test.mjs', 'tests/worker.test.mjs',
   'tests/validation.test.mjs', 'tests/repo-privacy.test.mjs',
   'dist/.assetsignore', 'dist/index.html', 'dist/404.html', 'dist/manifest.webmanifest',
-  'dist/robots.txt', 'dist/sw.js', 'dist/mapy/index.html',
+  'dist/robots.txt', 'dist/sw.js', 'dist/mapy/index.html', 'dist/wisla/index.html',
   'dist/assets/base.css', 'dist/assets/rsar-core.js', 'dist/assets/model-page.js',
-  'dist/assets/atlas.js', 'dist/assets/atlas.css', 'dist/assets/validation.js',
+  'dist/assets/atlas.js', 'dist/assets/atlas.css', 'dist/assets/wisla.js', 'dist/assets/wisla.css',
+  'dist/assets/validation.js',
   'dist/assets/validation-map.js', 'dist/assets/validation-map.css',
 ]);
 
@@ -70,6 +78,7 @@ wynik_nowe.json
 odczyt1.json
 odczyt2.json
 zebrane_fala1/
+dane-sentinel2-wisla-2023-2026/
 output/
 outputs/
 odczyt2-125/
@@ -112,8 +121,8 @@ assets/data/river-*
 assets/data/backtest.js
 assets/data/nowy-test.js
 assets/sim-data.js
-downloads/*.gpx
-downloads/*.geojson
+downloads/river-sar-*.gpx
+downloads/river-sar-*.geojson
 downloads/river-sar-*.csv
 `,
 };

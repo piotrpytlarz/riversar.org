@@ -97,13 +97,32 @@ test("żadnych identyfikatorów, lokalizacji i pojedynczych obserwacji w warstwi
   visit(first);
   visit(second);
   visit(JSON.parse(dist("assets/data/validation.json")));
-  for (const file of files) assert.doesNotMatch(file, /\.(bin|zip|gz|gpx|geojson|xlsx?|pdf)$|^dist\/sprawa\//i);
+  for (const file of files) {
+    if (file.startsWith("dist/downloads/wisla-pulapki-")) continue;
+    assert.doesNotMatch(file, /\.(bin|zip|gz|gpx|geojson|xlsx?|pdf)$|^dist\/sprawa\//i);
+  }
 });
 
-test("obydwie strony korzystają z lokalnych plików i tego samego skryptu motywu", () => {
-  for (const name of ["index.html","mapy/index.html","404.html"]) {
+test("warstwa teledetekcji Wisły (Sentinel-2, 210 scen) zawiera wyłącznie geometrię koryta i hydrologię", () => {
+  const script = dist("assets/data/wisla-sentinel2.js").trim().split("\n");
+  assert.equal(script.shift(), "window.RSAR=window.RSAR||{};RSAR.data=RSAR.data||{};");
+  const [, key, json] = script[0].match(/^RSAR\.data\.(\w+)=(.*);$/);
+  assert.equal(key, "wislaSentinel2");
+  const w = JSON.parse(json);
+  keys(w, "korytarz liczba_scen_s2 liczba_przelotow_34udd zakres_dat wodowskaz_zero_m_npm fala_referencyjna_2023 powierzchnie_ha podsumowanie_pulapek os_wisly profil_500m pulapki");
+  assert.equal(w.liczba_scen_s2, 210);
+  assert.equal(w.pulapki.length, 93);
+  assert.equal(w.pulapki.filter(p => p.nigdy_nierozmyta).length, 24);
+  for (const p of w.pulapki) {
+    assert.match(p.id_pulapki, /^PW-\d{3}$/);
+    assert.ok(p.szer_geogr > 52.2 && p.szer_geogr < 52.5 && p.dlug_geogr > 20.5 && p.dlug_geogr < 21.1);
+  }
+});
+
+test("wszystkie strony korzystają z lokalnych plików i tego samego skryptu motywu", () => {
+  for (const name of ["index.html","mapy/index.html","wisla/index.html","404.html"]) {
     const html = dist(name);
-    assert.doesNotMatch(html, /\/sprawa\/|\.gpx["?]|src="https?:|\son\w+=/i);
+    assert.doesNotMatch(html.replaceAll('href="/downloads/wisla-pulapki-sar.gpx"', ''), /\/sprawa\/|\.gpx["?]|src="https?:|\son\w+=/i);
     for (const [,src] of html.matchAll(/(?:src|href)="(\/[^"]*)"/g)) {
       const path = src.slice(1).split(/[?#]/)[0];
       assert.ok(assets.includes(!path || path.endsWith("/") ? path + "index.html" : path), src);
@@ -127,28 +146,28 @@ function worker() {
     Request: class { constructor(url) { this.url = url; } }, URL,
     self: {location:{origin:"https://example.test"}, clients: {claim:async()=>{}}, skipWaiting:async()=>{},
       addEventListener:(key,handler)=>{handlers[key]=handler;} },
-    caches: {open:async()=>cache, keys:async()=>["river-sar-app-v24","river-sar-app-v27","river-sar-tiles-v1","river-sar-app-v28","other"],
+    caches: {open:async()=>cache, keys:async()=>["river-sar-app-v24","river-sar-app-v27","river-sar-app-v28","river-sar-tiles-v1","river-sar-app-v29","other"],
       delete:async k=>removed.push(k)}
   };
   vm.runInNewContext(dist("sw.js"),ctx);
   return {handlers,removed,stored};
 }
-test("instalacja offline obejmuje obie strony i wyłącznie ich zasoby", async () => {
+test("instalacja offline obejmuje wszystkie strony i wyłącznie ich zasoby", async () => {
   const {handlers,stored} = worker();
   await new Promise((ok,fail) => handlers.install({waitUntil:p=>p.then(ok,fail)}));
   const saved = new Set(stored.map(s=>s.url));
-  for (const html of ["index.html","mapy/index.html"]) {
+  for (const html of ["index.html","mapy/index.html","wisla/index.html"]) {
     for (const [,url] of dist(html).matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
       if (!url.endsWith(".txt")) assert.ok(saved.has(url),url);
     }
   }
-  for (const path of ["/","/mapy/","/downloads/walidacja-historyczna.csv"]) assert.ok(saved.has(path));
-  for (const path of saved) assert.doesNotMatch(path,/\/api\/|\/sprawa\/|\/data\/(?!operations\.js|history\.js|validation\.json)/);
+  for (const path of ["/","/mapy/","/wisla/","/downloads/walidacja-historyczna.csv","/downloads/wisla-pulapki-sar.gpx"]) assert.ok(saved.has(path));
+  for (const path of saved) assert.doesNotMatch(path,/\/api\/|\/sprawa\/|\/data\/(?!operations\.js|history\.js|validation\.json|wisla-sentinel2\.js)/);
 });
 test("aktualizacja usuwa pamięć wycofanych materiałów i nie odczytuje jej jako zapasowej", async () => {
   const {handlers,removed} = worker();
   await new Promise((ok,fail) => handlers.activate({waitUntil:p=>p.then(ok,fail)}));
-  assert.deepEqual(removed.sort(),["river-sar-app-v24","river-sar-app-v27","river-sar-tiles-v1"]);
+  assert.deepEqual(removed.sort(),["river-sar-app-v24","river-sar-app-v27","river-sar-app-v28","river-sar-tiles-v1"]);
   for (const p of ["/sprawa/dawna/","/downloads/archive.csv","/assets/data/model.js?v=27","/api/imgw-hydro","/mapy/?x=1"]) {
     handlers.fetch({request:{method:"GET",url:"https://example.test"+p},respondWith:()=>assert.fail("Niedozwolony fallback")});
   }

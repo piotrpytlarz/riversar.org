@@ -1,6 +1,6 @@
 # River-SAR
 
-[Serwis](https://riversar.org/) · [Atlas](https://riversar.org/mapy/) · [Implementacja badawcza](https://github.com/piotrpytlarz/riversar) · [Metody i parametry](METHODOLOGY.md) · [Wyniki zbiorcze](dist/assets/data/validation.json) · [Cytowanie](CITATION.cff) · [English Executive Summary](#english-executive-summary)
+[Serwis](https://riversar.org/) · [Atlas](https://riversar.org/mapy/) · [Teledetekcja Wisły](https://riversar.org/wisla/) · [Implementacja badawcza](https://github.com/piotrpytlarz/riversar) · [Metody i parametry](METHODOLOGY.md) · [Wyniki zbiorcze](dist/assets/data/validation.json) · [Cytowanie](CITATION.cff) · [English Executive Summary](#english-executive-summary)
 
 **Jeśli po dobie poszukiwania nadal trwają, jak daleko od miejsca wejścia do wody może dojść do odnalezienia?** River-SAR wyznacza odcinki wzdłuż koryta rzeki. W najnowszym ślepym teście odcinek przewidziany dla połowy odnalezień objął **51,1%** z nich. Zgodnie z regułą zapisaną przed testem kalkulator nadal korzysta z **River-SAR 2.0**.
 
@@ -87,6 +87,7 @@ Otwórz adres podany przez [Wrangler](https://developers.cloudflare.com/workers/
 | [`dist/index.html`](dist/index.html), [`dist/assets/model-page.js`](dist/assets/model-page.js) | Interfejs kalkulatora, walidacja i zbiorcze wyniki historyczne. |
 | [`dist/assets/validation-map.js`](dist/assets/validation-map.js) | Interaktywna mapa ośmiu obszarów. Statystyki pochodzą z [publicznej kopii agregatów](dist/assets/data/validation.json). |
 | [`src/index.ts`](src/index.ts), [`dist/mapy/`](dist/mapy/index.html) | Obsługa żądań w Cloudflare Workers, dane IMGW-PIB, atlas i zasoby statyczne. |
+| [`dist/wisla/`](dist/wisla/index.html), [`dist/assets/wisla.js`](dist/assets/wisla.js) | Studium hydro-geomorfologiczne Wisły (km 515,6–558,6) z 210 scen Sentinel-2 (2023–2026), batymetria progów wynurzenia 10 m, audyt trwałości 93 pułapek korytowych oraz taktyczny planer alokacji wysiłku łodzi co 100 m (Koopman). |
 | [`dist/sw.js`](dist/sw.js) | Pamięć lokalna zasobów serwisu. |
 | [`tests/`](tests/) | Testy silników, Workera oraz [kontrola prywatności](tests/repo-privacy.test.mjs). |
 
