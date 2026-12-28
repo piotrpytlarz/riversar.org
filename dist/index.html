@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0c2d40" />
+  <link rel="preload" href="/assets/vendor/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/vendor/source-sans-3-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>River-SAR 2.0 · Model poszukiwań w rzece</title>
+  <link rel="stylesheet" href="/assets/validation-map.css?v=28" />
+  <script>
+    // Zapisany motyw włącza się przed wczytaniem stylów, żeby strona nie mignęła w motywie systemu.
+    try { var t = localStorage.getItem("rsar-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/base.css?v=28" />
+</head>
+<body data-part="model">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="River-SAR, strona główna">
+        <svg viewBox="0 0 42 38" width="40" height="36" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 11C16 11 14 2 25 7S35 11 39 10M3 20C16 20 14 11 25 16S35 20 39 19M3 29C16 29 14 20 25 25S35 29 39 28"/>
+        </svg>River-SAR</a>
+      <nav class="parts" aria-label="Części serwisu">
+        <a href="/" aria-current="page">Model ogólny</a>
+        <a href="/mapy/">Atlas rzek</a>
+        <a href="#dane">Dane i metodologia</a>
+      </nav>
+      <button id="themeBtn" type="button" class="theme-btn no-print">Motyw ciemny</button>
+    </div>
+  </header>
+  <nav class="sec-nav no-print" aria-label="Sekcje części ogólnej">
+    <div class="wrap">
+      <a href="#kalkulator">Kalkulator</a>
+      <a href="#model">Jak działa</a>
+      <a href="#wiarygodnosc">Walidacja</a>
+      <a href="#mapa-walidacji">Mapa Europy</a>
+      <a href="#granice">Granice</a>
+      <a href="#dane">Źródła</a>
+    </div>
+  </nav>
+
+  <main class="wrap" id="main">
+    <noscript><p class="note note-stop" style="margin-top:1rem;">Ta strona potrzebuje włączonej obsługi JavaScript. Bez niej kalkulator, mapa i tabele się nie pokażą.</p></noscript>
+    <!-- ============ 1. KALKULATOR ============ -->
+    <section id="kalkulator" class="section">
+      <div class="intro">
+        <div>
+          <p class="kicker">River-SAR 2.0 <span class="divider">/</span> <span id="opSiteCount">16 miejsc na 7 rzekach</span> Polski</p>
+          <h1>Model poszukiwań w rzece</h1>
+          <p class="lead">Jeśli znamy miejsce wejścia do wody, jak daleko z nurtem szukać? Kalkulator wskazuje odcinki, na których w podobnych warunkach odnajdywano osoby po utonięciu.</p>
+          <p class="intro-verdict"><a href="#wiarygodnosc">Dlaczego wersja 2.0</a><span id="introVerdict">Wybór po ślepym teście w siedmiu krajach.</span></p>
+        </div>
+        <a class="overview" href="#mapa-walidacji" aria-label="Otwórz mapę walidacji w Europie">
+          <svg id="regionOverview" viewBox="0 0 1440 1248" aria-hidden="true"></svg>
+          <span class="overview-key"><b>Mapa walidacji <span aria-hidden="true">↘</span></b><span id="overviewTest">Ślepy test</span><span id="overviewBase">Baza polska</span></span>
+        </a>
+      </div>
+      <p class="rescue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="22" aria-hidden="true"><path d="M12 3 1.8 21h20.4Z" stroke-linejoin="round"/><path d="M12 9v5m0 2v2"/></svg>
+        <span><strong>Ktoś wpadł do wody lub zaginął? Dzwoń pod <a href="tel:112">112</a>.</strong> To narzędzie badawcze do planowania ze służbami. Nie wchodź do wody na podstawie wyniku.</span>
+      </p>
+      <h2 class="visually-hidden">Kalkulator</h2>
+      <div class="cols cols-tool">
+        <div class="stack">
+        <form class="panel stack no-print" id="opForm" aria-label="Dane wejściowe kalkulatora">
+          <h3 class="tool-head"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M2 5h4m5 0h11M2 12h12m5 0h3M2 19h6m5 0h9"/><circle cx="8.5" cy="5" r="2.3"/><circle cx="16.5" cy="12" r="2.3"/><circle cx="10.5" cy="19" r="2.3"/></svg>Kalkulator</h3>
+          <div class="seg" role="group" aria-label="Kierunek obliczenia">
+            <button type="button" id="opModeForwardBtn" aria-pressed="true"><span aria-hidden="true">↓</span> W dół rzeki</button>
+            <button type="button" id="opModeBackwardBtn" aria-pressed="false"><span aria-hidden="true">↑</span> W górę rzeki</button>
+          </div>
+
+          <label class="field"><span>Miejsce na rzece</span>
+            <select id="opBridgeSelect"></select>
+          </label>
+
+          <div class="field-row">
+            <label class="field"><span>Przepływ [m³/s]</span>
+              <input type="text" inputmode="decimal" id="opFlowQ" autocomplete="off" aria-describedby="opInputError" />
+            </label>
+            <label class="field"><span>Temp. wody [°C]</span>
+              <input type="text" inputmode="decimal" id="opTempW" autocomplete="off" aria-describedby="opInputError" />
+            </label>
+          </div>
+          <div id="opInputError" class="field-error" role="status" hidden></div>
+          <div id="opForwardControls" class="stack">
+            <label class="field"><span>Czas od wejścia do wody bez odnalezienia</span>
+              <select id="opElapsedHours">
+                <option value="6">6 godzin</option>
+                <option value="12">12 godzin</option>
+                <option value="24">1 doba</option>
+                <option value="48" selected>2 doby</option>
+                <option value="72">3 doby</option>
+                <option value="120">5 dób</option>
+                <option value="168">7 dób</option>
+                <option value="336">14 dób</option>
+                <option value="720">30 dób</option>
+                <option value="1440">60 dób lub więcej</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="opBackwardControls" class="stack" hidden>
+            <div class="field-row">
+              <label class="field"><span>Kilometr rzeki, na którym znaleziono</span>
+                <input type="text" inputmode="decimal" id="opBwdRecKm" autocomplete="off" aria-describedby="opInputError" />
+              </label>
+              <label class="field"><span>Czas w wodzie [doby] (znany albo oszacowany)</span>
+                <input type="text" inputmode="decimal" id="opBwdDays" autocomplete="off" aria-describedby="opInputError" />
+              </label>
+            </div>
+            <p class="small muted">Kalkulator przyjmuje na początek punkt poniżej wybranego mostu i czas 14 dób. Wpisz własny kilometraż i czas. Zmiana rzeki lub mostu ustawi nowy punkt orientacyjny.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="opImgwRefreshBtn" class="btn"><svg viewBox="0 0 24 24" fill="none" width="18" height="18" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 1 2 6M3 5v7h7"/></svg> Pobierz bieżące dane IMGW</button>
+          </div>
+          <p id="opImgwLiveStatus" class="small muted" aria-live="polite">Łączenie z danymi hydrologicznymi IMGW-PIB…</p>
+
+        </form>
+        <aside class="note note-limit reservoir"><h3>Woda stojąca w zbiorniku zaporowym</h3>
+          <p>Model 2.0 opisuje rzekę płynącą. W zbiorniku dryf może być kilkukrotnie krótszy. <span id="reservoirNote"></span> <a href="#zbiorniki">Porównanie modeli</a></p>
+        </aside>
+        </div>
+
+        <div class="stack">
+          <p id="opLive" class="visually-hidden" role="status"></p>
+          <div class="panel" id="opResultContainer"></div>
+          <details class="more"><summary>Jak czytać wynik i jego ograniczenia</summary><div class="more-body" id="opReadingNote"></div></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2. JAK DZIAŁA ============ -->
+    <section id="model" class="section">
+      <p class="kicker">Mechanizm · River-SAR 2.0</p>
+      <h2>Jak działa model</h2>
+      <p class="prose">
+        Model w wersji <span class="mono" id="mdEngineVer">…</span> nie symuluje ruchu ciała. Opisuje, jak daleko od miejsca wejścia odnajdywano ciała
+        w <span id="mdNCases">112</span> zebranych sprawach z <span id="mdNRivers">33</span> rzek i jak ta odległość zależała od czasu, temperatury wody,
+        wielkości rzeki i przegród. Poprzednia wersja symulowała ruch po dnie, wypłynięcie i dryf po powierzchni. W testach jej przedziały
+        okazały się o wiele za wąskie, a kilkudziesięciu współczynników dobranych ręcznie nie dało się sprawdzić, dlatego została zastąpiona.
+      </p>
+
+      <p class="prose">Wersja 2.2 uwzględniała przegrody już przy dopasowaniu i miała oddzielną poprawkę dla zbiorników. Po dobie bez odnalezienia wersja 2.0 lepiej spełniła ustaloną wcześniej <a href="#regula">regułę wyboru</a>. Oba kierunki kalkulatora korzystają z tego samego silnika 2.0.</p>
+      <details class="more"><summary>Oznaczenia źródeł i założeń</summary><div class="more-body">
+      <p class="kind-legend" role="group" aria-label="Oznaczenia rodzaju informacji" style="margin-top:1rem;">
+        <span><span class="kind kind-measured">pomiar</span> dane z urządzeń i rejestrów</span>
+        <span><span class="kind kind-measured">z opisów spraw</span> doniesienia prasowe i komunikaty służb, nie pomiar</span>
+        <span><span class="kind kind-model">wynik modelu</span> policzone przy założeniach</span>
+        <span><span class="kind kind-hypothesis">założenie</span> dana wejściowa przyjęta bez sprawdzenia</span>
+        <span><span class="kind kind-hypothesis">hipoteza</span> przypuszczenie do sprawdzenia</span>
+      </p>
+
+      </div></details>
+      <h3 style="margin-top:1.25rem;">Z czego składa się wynik</h3>
+      <div class="states">
+        <div class="state"><h4>1. Odnalezienia przy miejscu wejścia</h4><p>Część ciał odnajduje się tam, gdzie doszło do wejścia do wody: w połowie takich spraw nie dalej niż <span class="mono" id="mdLocalMed">…</span> m, a w 19 na 20 nie dalej niż <span class="mono" id="mdLocalHi">…</span> km.</p></div>
+        <div class="state"><h4>2. Odnalezienia rozrzucone szeroko</h4><p>Pozostałe ciała odnajduje się w dół rzeki, od około <span class="mono" id="mdWideLo">…</span> km do odległości, która rośnie z wielkością rzeki: około <span class="mono" id="mdWideHi30">…</span> km przy przepływie 30 m³/s, <span class="mono" id="mdWideHi300">…</span> km przy 300 m³/s i <span class="mono" id="mdWideHi3000">…</span> km przy 3000 m³/s. W tym zakresie liczy się krotność odległości: odcinek od 1. do 3. kilometra waży tyle samo co odcinek od 3. do 9.</p></div>
+        <div class="state"><h4>3. Przełącznik: czas razy temperatura</h4><p>O tym, która część przeważa, decyduje iloczyn czasu w wodzie i temperatury wody. Poniżej około <span class="mono" id="mdTheta">…</span> °C·doba odnalezienia rozrzucone szeroko to <span class="mono" id="mdShare0">…</span> spraw, powyżej <span class="mono" id="mdShare1">…</span>. Przy 20 °C przełącznik wypada po około <span class="mono" id="mdSwitch20">…</span>, przy 10 °C po około <span class="mono" id="mdSwitch10">…</span>, przy 3 °C po około <span class="mono" id="mdSwitch3">…</span>. Zgadza się to z tym, że w ciepłej wodzie ciało wypływa szybciej, ale model nie rozstrzyga, jaki mechanizm za tym stoi.</p></div>
+        <div class="state"><h4>4. Przegrody i granica fizyczna</h4><p>Zapora zatrzymuje w modelu <span class="mono" id="mdRZapora">…</span> na 100 ciał, które do niej dotrą, a jaz lub stopień wodny <span class="mono" id="mdRJaz">…</span> na 100. Żadne odnalezienie nie może leżeć dalej, niż zdążyłaby dopłynąć woda: najwyżej <span class="mono" id="mdUmaxKm">…</span> km na dobę (<span class="mono" id="mdUmax">…</span> m/s).</p></div>
+      </div>
+
+      <div class="cols cols-2" style="margin-top:1.25rem;">
+        <div class="panel">
+          <h3>Dwa pytania, dwa rachunki</h3>
+          <p><strong>W dół rzeki:</strong> „minęło tyle czasu, ciała nie odnaleziono; gdzie szukać”. Model uśrednia po sprawach, w których odnalezienie nastąpiło później niż po podanym czasie. Dlatego już po kilku godzinach bez wyniku większość rozkładu leży dalej w dół rzeki, a po około dwóch dobach wynik prawie przestaje zależeć od czasu i temperatury.</p>
+          <p><strong>W górę rzeki:</strong> „znaleziono ciało, w wodzie było około tylu dób; skąd mogło przypłynąć”. Model bierze rozkład odległości dla tego czasu i odwraca go. Przyjmuje przy tym, że bez tej wiedzy każde miejsce powyżej znaleziska jest jednakowo możliwe.</p>
+          <p>Oba rachunki wykonuje jeden plik, ten sam, na którym wykonano test opisany niżej. Parametry dopasowano osobnym programem; test automatyczny sprawdza, że oba programy dają te same liczby.</p>
+        </div>
+        <div class="panel">
+          <h3>Co model dostaje na wejściu</h3>
+          <div class="table-scroll">
+            <table>
+              <caption class="visually-hidden">Co model dostaje na wejściu</caption>
+              <thead><tr><th scope="col">Wielkość</th><th scope="col">Skąd pochodzi</th><th scope="col">Rodzaj</th></tr></thead>
+              <tbody>
+                <tr><td>Przepływ</td><td>Wodowskaz IMGW-PIB na tej samej rzece, odczyt nie starszy niż 48 godzin. Gdy go brak: wartość odniesienia dla miejsca albo liczba wpisana ręcznie</td><td><span class="kind kind-measured">pomiar</span> lub <span class="kind kind-hypothesis">założenie</span></td></tr>
+                <tr><td>Temperatura wody</td><td>IMGW-PIB (strona podaje stację i czas odczytu); gdy brak odczytu, średnia dla miesiąca</td><td><span class="kind kind-measured">pomiar</span> lub <span class="kind kind-hypothesis">założenie</span></td></tr>
+                <tr><td>Zapory i jazy</td><td>Konfiguracja miejsc (<span id="mdSiteCount">16 mostów na 7 rzekach</span> Polski) i mapa koryta z OpenStreetMap; skuteczność zatrzymywania to założenie modelu</td><td><span class="kind kind-measured">pomiar</span> i <span class="kind kind-hypothesis">założenie</span></td></tr>
+                <tr><td>Miejsce i czas wejścia</td><td>Podaje użytkownik. Model przyjmuje je jako pewne</td><td><span class="kind kind-hypothesis">założenie</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <details class="more" style="margin-top:1rem;">
+        <summary>Dla specjalistów: parametry modelu <span class="muted">(wartości, przedziały niepewności, status)</span></summary>
+        <div class="more-body">
+          <p class="small muted">Tabela jest generowana z pliku modelu. Przedział 95% pochodzi z losowania całych rzek ze zbioru uczącego (500 powtórzeń dopasowania). Szerokie przedziały oznaczają, że dane słabo określają dany parametr.</p>
+          <div class="table-scroll"><table><caption class="visually-hidden">Parametry modelu</caption><thead><tr><th scope="col">Parametr</th><th scope="col">Wartość</th><th scope="col">Przedział 95%</th><th scope="col">Znaczenie</th><th scope="col">Status</th></tr></thead><tbody id="mdParamsBody"></tbody></table></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ 3. WIARYGODNOŚĆ ============ -->
+    <section id="wiarygodnosc" class="section">
+      <p class="kicker">Walidacja · 27 grudnia 2026</p>
+      <h2>Na ile można mu ufać</h2>
+      <p class="lead">Po dobie bez odnalezienia wszystkie trzy odcinki modelu 2.0 przeszły test kalibracji. To wynik dla grupy spraw. W pojedynczej sprawie odnalezienie może nastąpić poza każdym z tych odcinków.</p>
+      <div id="validationSummary"></div>
+      <div id="comparison"></div>
+    </section>
+    <section class="section" id="mapa-walidacji">
+      <p class="kicker">Zasięg geograficzny · Europa Środkowa i Wschodnia</p>
+      <h2>Mapa walidacji</h2>
+      <p class="prose">Porównaj siedem obszarów ślepego testu. Polska jest osobną bazą odniesienia. Jej wynik pochodzi z walidacji z pomijaniem kolejnych rzek (LORO).</p>
+      <div id="validationMap"></div>
+      <div class="map-proof">
+        <a href="#protokoly" id="mapProof">Zamrożenie 2.2</a>
+        <p>Publikujemy wyłącznie statystyki zbiorcze. Wstrzymujemy publikację rekordów, aby zachować wartość kontrolną zbioru i chronić prywatność osób oraz ich bliskich.</p>
+      </div>
+      <div id="findings"></div>
+      <div id="protokoly"></div>
+      <div class="historic">
+        <h3>Wcześniejsze testy modelu</h3>
+        <p class="prose">W obu testach sprawdzano, jak często odcinki q50, q75 i q90 obejmowały późniejsze odnalezienia. Wyniki podajemy osobno, ponieważ próby pochodzą z różnych rzek i okresów. Do orientacji w przebiegu koryt służy <a href="/mapy/">atlas rzek</a>.</p>
+
+        <details class="more" id="test20">
+          <summary>Etap I · Pierwsza kontrola wersji 2.0 na 109 sprawach</summary>
+          <div class="more-body stack">
+            <div class="prose" id="btLead"></div>
+            <div class="panel">
+              <h4>Pokrycie centralnych przedziałów odległości</h4>
+              <div class="seg no-print" role="group" aria-label="Wiedza o czasie odnalezienia">
+                <button type="button" class="bt-mode-btn" data-btmode="bez_czasu" aria-pressed="true">Znamy dzień wejścia</button>
+                <button type="button" class="bt-mode-btn" data-btmode="czas_znany" aria-pressed="false">Znamy też czas do odnalezienia</button>
+              </div>
+              <p class="small muted" id="btModeStatus" role="status"></p>
+              <div id="btCoverageBars"></div>
+              <p class="small muted" id="btCoverageNote"></p>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Punkty odniesienia etapu I">
+              <table class="v-table">
+                <caption>Wersja 2.0 na tle prostszych prognoz</caption>
+                <thead><tr><th scope="col">Punkt odniesienia</th><th scope="col">Model 2.0</th><th scope="col">Odniesienie</th><th scope="col">Różnica i przedział 95%</th><th scope="col">Przewaga modelu</th></tr></thead>
+                <tbody id="btCompareBody"></tbody>
+              </table>
+            </div>
+            <p class="small muted">Ujemna różnica oznacza mniejszy błąd modelu. CRPS mierzy odległość między prognozowanym rozkładem a obserwacją. Punktacja logarytmiczna zależy od prawdopodobieństwa przypisanego przedziałowi, w którym nastąpiło odnalezienie. Porównanie ze starszym silnikiem 1.7 miało znaczenie pomocnicze.</p>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Pokrycie w etapie I">
+              <table class="v-table">
+                <caption>Brak odnalezienia przez wskazany czas · model 2.0</caption>
+                <thead><tr><th scope="col">Czas</th><th scope="col">Sprawy</th><th scope="col">Do q50</th><th scope="col">Do q75</th><th scope="col">Do q90</th></tr></thead>
+                <tbody id="btOpenBody"></tbody>
+              </table>
+            </div>
+            <p class="small muted">Odcinki kalkulatora zaczynają się w miejscu wejścia. Centralne przedziały z wykresu pomijają skrajne wartości po obu stronach rozkładu. Dlatego oba zestawienia odpowiadają na różne pytania.</p>
+          </div>
+        </details>
+
+        <details class="more" id="test21">
+          <summary>Etap II · Porównanie 2.0 i 2.1 na 148 sprawach</summary>
+          <div class="more-body stack">
+            <div class="prose" id="ntLead"></div>
+            <div class="panel">
+              <h4>Pokrycie po jednej dobie bez odnalezienia</h4>
+              <div id="ntBars"></div>
+              <p class="small muted" id="ntBarsNote"></p>
+            </div>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Pokrycie w etapie II">
+              <table class="v-table">
+                <caption>Odcinki od miejsca wejścia · porównanie wersji</caption>
+                <thead><tr><th scope="col">Czas</th><th scope="col">Sprawy</th><th scope="col">Wersja</th><th scope="col">Do q50</th><th scope="col">Do q75</th><th scope="col">Do q90</th></tr></thead>
+                <tbody id="ntOpenBody"></tbody>
+              </table>
+            </div>
+            <p class="prose" id="ntKnown"></p>
+          </div>
+        </details>
+        <p class="small muted">Każdy wiersz obejmuje sprawy zakończone odnalezieniem później niż po wskazanym czasie. Kolejne wiersze częściowo obejmują te same sprawy. W tabelach obu wcześniejszych testów pomijamy grupy mniejsze niż 10 spraw.</p>
+      </div>
+    </section>
+
+    <!-- ============ 4. GRANICE ============ -->
+    <section id="granice" class="section">
+      <p class="kicker">Zastrzeżenia</p>
+      <h2>Czego model nie wie i do czego nie służy</h2>
+      <div class="cols cols-2">
+        <div class="note note-limit">
+          <h3>Granice wiedzy</h3>
+          <ul class="prose" style="margin:0; padding-left:1.1rem;">
+            <li><strong>Nie wie, czy doszło do wejścia do wody.</strong> Odpowiada tylko na pytanie „gdzie szukać, jeśli”.</li>
+            <li><strong>Opisuje wyłącznie sprawy zakończone odnalezieniem.</strong> Spraw, w których nikogo nie znaleziono, nie ma w zbiorze. Model mówi więc, gdzie odnajdywano ciała, a nie gdzie leżą dotąd nieodnalezione; może zaniżać udział długiego uwięzienia i dalekiego dryfu.</li>
+            <li><strong>Miejsce wejścia przyjmuje jako pewne.</strong> Błąd w tym miejscu przenosi się wprost na wynik.</li>
+            <li id="limitOpenTest" hidden></li>
+            <li><strong>Wynik po dobie dotyczy całej próby.</strong> Wyniki krajowe i zbiornikowe opierają się na małych grupach. Nie stosuj poprawki 2.2 do odcinków z kalkulatora. Hipoteza zależności progu od przepływu wymaga kolejnego niezależnego testu.</li>
+            <li><strong>Nie zna tej konkretnej rzeki.</strong> Zna cztery rzeczy: czas, temperaturę wody, przepływ oraz zapory i jazy poniżej. Zakola, ostrogi, łachy i miejsca, w których ciała się zatrzymują, nie wchodzą do obliczeń.</li>
+            <li><strong>Po około dwóch dobach wynik prawie nie zależy od czasu.</strong> Zostaje szeroki rozkład odległości, zależny od wielkości rzeki i przegród. O sprawach długich model nie wie nic więcej.</li>
+            <li><strong>Skuteczność zapór i jazów jest słabo określona.</strong> Dwie liczby z sekcji <a href="#model">Jak działa model</a> dobrano na sprawach uczących, wśród których tylko kilka na pewno minęło przegrodę albo się na niej zatrzymało. Typ budowli na mapie bywa błędny.</li>
+            <li><strong>Model ma ograniczony zakres stosowania.</strong> Dla spraw trwających lata brakuje danych. Kalkulator ostrzega, gdy czas, temperatura lub przepływ wykraczają poza zakres próby uczącej.</li>
+            <li><strong>Nie zna odcinka poniżej ujścia rzeki.</strong> Gdy odcinek wychodzi poza koniec rzeki, kalkulator obcina kilometry i mówi o tym wprost.</li>
+            <li><strong>Nie obejmuje</strong> ujść z pływami, rzek pod lodem, rzek tropikalnych ani osób obciążonych lub unoszonych przez kamizelkę.</li>
+            <li><strong>Skala.</strong> Dwadzieścia kilometrów dużej rzeki to kilka milionów metrów kwadratowych dna. Model ustala kolejność, nie wskazuje punktu.</li>
+          </ul>
+        </div>
+        <div class="note note-stop">
+          <h3>Do czego nie służy</h3>
+          <ul class="prose" style="margin:0; padding-left:1.1rem;">
+            <li><strong>Nie zastępuje służb.</strong> O zaginięciu zawiadamia się Policję (<a href="tel:112">112</a>). Akcją na wodzie kierują Policja, Straż Pożarna i uprawnione grupy poszukiwawcze.</li>
+            <li><strong>Nie jest zachętą do samodzielnych poszukiwań w rzece.</strong> Brodzenie, praca z łodzi i nurkowanie w nurcie wymagają przeszkolenia, asekuracji i zgody zarządcy wód.</li>
+            <li><strong>Nie wyklucza żadnego odcinka.</strong> Niski wynik w danym miejscu oznacza niższy priorytet, a nie pewność, że tam nic nie ma.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="prose small muted" style="margin-top:1rem;">
+        Jeśli ta strona dotyczy sytuacji, w której boisz się o siebie albo o kogoś bliskiego: całodobowe Centrum Wsparcia dla osób w kryzysie psychicznym, tel. <a href="tel:800702222"><strong>800 70 2222</strong></a>; telefon zaufania dla dzieci i młodzieży <a href="tel:116111"><strong>116 111</strong></a>; w bezpośrednim zagrożeniu życia <a href="tel:112"><strong>112</strong></a>.
+      </p>
+    </section>
+
+    <!-- ============ 5. DANE ============ -->
+    <section id="dane" class="section">
+      <p class="kicker">Źródła</p>
+      <h2>Dane i metodologia</h2>
+      <p class="prose">Dla każdego etapu zespół określił miary przed oceną. W ostatnim teście drugi odczyt źródeł wykonano bez znajomości pierwszego, a spory rozstrzygnięto osobno. Do oceny włączono wyłącznie prognozy zapisane przed otwarciem wyników. <a href="#protokoly">Zobacz protokoły i skróty SHA-256</a>.</p>
+      <div class="cols cols-2">
+        <div class="panel">
+          <h3>Skąd pochodzą dane</h3>
+          <ul class="prose" style="margin:0; padding-left:1.1rem;">
+            <li>Stany wody, przepływy i temperatura: źródłem pochodzenia danych jest Instytut Meteorologii i Gospodarki Wodnej – Państwowy Instytut Badawczy. Dane IMGW-PIB zostały przetworzone.</li>
+            <li>Osie rzek, zapory i jazy pochodzą z OpenStreetMap. © autorzy OpenStreetMap, <a href="https://opendatacommons.org/licenses/odbl/">ODbL 1.0</a>. Dane pochodne udostępniamy na tej samej licencji.</li>
+            <li>Warunki hydrologiczne do wcześniejszych badań odtworzono z danych Copernicus Emergency Management Service (GloFAS) i Copernicus Climate Change Service (ERA5).</li>
+            <li>Granice i osie rzeczne na mapie walidacji pochodzą z <a href="https://www.naturalearthdata.com/">Natural Earth</a> (1:10 mln). Krój <a href="/assets/vendor/source-sans-LICENSE.txt">Source Sans 3</a> jest dostępny lokalnie.</li>
+            <li>Podstawą badań były komunikaty służb i doniesienia prasowe. W pierwszych zbiorach informacje z tekstu odczytywał model językowy. Lokalizację często ustalano na podstawie samej nazwy miejscowości, co mogło zniekształcać przypisane warunki na rzece.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Publiczne wyniki i ochrona prywatności</h3>
+          <p>Połączenie daty, miejsca i odległości może pozwolić na rozpoznanie osoby nawet po usunięciu nazwiska. Dlatego wyniki wszystkich testów publikujemy zbiorczo. Nie udostępniamy opisów zdarzeń, ich współrzędnych ani prognoz dla pojedynczych spraw.</p>
+          <div class="btn-row">
+            <a href="/downloads/walidacja-historyczna.csv" class="btn" download>Etapy I i II · pokrycie odcinków (CSV)</a>
+            <a href="/assets/data/validation.json?v=28" class="btn" download>Ślepy test w 7 krajach · agregaty JSON</a>
+            <a href="/mapy/" class="btn">Otwórz atlas rzek</a>
+          </div>
+          <p class="small muted">Plik GPX w kalkulatorze powstaje w przeglądarce z wybranych przez Ciebie warunków i przebiegu koryta. Zawiera orientacyjne punkty odcinków modelu.</p>
+          <p class="small muted" style="margin-top:0.75rem;" id="pwaStatus" role="status">Sprawdzanie pracy bez sieci…</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>River-SAR (od ang. search and rescue, poszukiwanie i ratownictwo), wersja robocza. Strona nie jest indeksowana przez wyszukiwarki.</div>
+      <div><a href="/mapy/">Atlas rzek</a> · <a href="#dane">Dane i metodologia</a></div>
+    </div>
+  </footer>
+
+  <script src="/assets/data/operations.js?v=28"></script>
+  <script src="/assets/data/history.js?v=28"></script>
+  <script src="/assets/rsar-core.js?v=28"></script>
+  <script src="/assets/rsar-engine.js?v=28"></script>
+  <script src="/assets/model-page.js?v=28"></script>
+  <script src="/assets/validation-geography.js?v=28"></script>
+  <script src="/assets/validation-map.js?v=28"></script>
+  <script src="/assets/validation.js?v=28"></script>
+</body>
+</html>

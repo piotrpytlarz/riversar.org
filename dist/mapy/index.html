@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#0c2d40" />
+  <link rel="preload" href="/assets/vendor/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/vendor/source-sans-3-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Atlas rzek · Walidacja River-SAR w Europie</title>
+  <script>
+    // Zapisany motyw włącza się przed wczytaniem stylów, żeby strona nie mignęła w motywie systemu.
+    try { var t = localStorage.getItem("rsar-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/assets/base.css?v=28" />
+  <link rel="stylesheet" href="/assets/validation-map.css?v=28" />
+  <link rel="stylesheet" href="/assets/atlas.css?v=28" />
+</head>
+<body data-part="atlas">
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="River-SAR, strona główna">
+        <svg viewBox="0 0 42 38" width="40" height="36" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 11C16 11 14 2 25 7S35 11 39 10M3 20C16 20 14 11 25 16S35 20 39 19M3 29C16 29 14 20 25 25S35 29 39 28"/>
+        </svg>River-SAR</a>
+      <nav class="parts" aria-label="Części serwisu">
+        <a href="/">Model ogólny</a>
+        <a href="/mapy/" aria-current="page">Atlas rzek</a>
+        <a href="/#dane">Dane i metodologia</a>
+      </nav>
+      <button id="themeBtn" type="button" class="theme-btn no-print">Motyw ciemny</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <header class="atlas-intro">
+      <div>
+        <p class="kicker">Walidacja modeli · <time datetime="2026-12-27">27 grudnia 2026</time></p>
+        <h1>Atlas rzek</h1>
+        <p>Europa Środkowa i Wschodnia <a class="no-print" href="#porownanie">Porównaj wyniki po dobie ↓</a></p>
+      </div>
+      <dl class="atlas-totals" id="atlasTotals"></dl>
+    </header>
+    <noscript><p class="note">Do obsługi mapy i tabel włącz JavaScript. Możesz też pobrać zestawienie zbiorcze u dołu strony.</p></noscript>
+    <section aria-label="Interaktywna mapa walidacji">
+      <div id="validationMap" aria-busy="true"></div>
+      <div class="map-proof">
+        <a id="atlasProof" href="/#protokoly">Protokół badania</a>
+        <p>Pokazujemy wyłącznie statystyki zbiorcze. Dane jednostkowe pozostają niepubliczne, aby chronić prywatność osób i zachować wartość kontrolną testu.</p>
+      </div>
+    </section>
+
+    <section id="porownanie" class="atlas-results" aria-labelledby="comparisonTitle" data-view="scores">
+      <p class="kicker">Ślepy test międzynarodowy</p>
+      <h2 id="comparisonTitle">Wyniki po dobie</h2>
+      <p class="atlas-description" id="atlasSample">Do porównania wchodzą sprawy, w których po dobie poszukiwania wciąż trwały (T &gt; 1 d).</p>
+      <div class="atlas-switch no-print" role="group" aria-label="Kolumny obu tabel">
+        <button type="button" data-view-key="scores" aria-pressed="true">CRPS i Log</button>
+        <button type="button" data-view-key="coverage" aria-pressed="false">Kalibracja</button>
+        <button type="button" data-view-key="sample" aria-pressed="false">Próba i dryf</button>
+      </div>
+      <div class="table-scroll">
+        <table class="atlas-table" id="atlasComparison" aria-labelledby="comparisonTitle"></table>
+      </div>
+      <p class="atlas-caption">Wynik łączny uwzględnia wagi spraw. Małe liczebności w poszczególnych krajach utrudniają ocenę różnic między modelami.</p>
+      <div class="atlas-base">
+        <p class="kicker">Osobna próba odniesienia</p>
+        <h3 id="baseTitle">Polska · walidacja z pomijaniem kolejnych rzek</h3>
+        <p class="atlas-description" id="baseDescription">Polska stanowi bazę kalibracyjną. Jej wynik liczymy oddzielnie od testu międzynarodowego.</p>
+        <div class="table-scroll">
+          <table class="atlas-table" id="atlasBase" aria-labelledby="baseTitle"></table>
+        </div>
+      </div>
+    </section>
+
+    <section class="atlas-reading" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">Jak czytać atlas</h2>
+      <div class="cols cols-3">
+        <div>
+          <h3>Mediana dryfu</h3>
+          <p>Mediana dzieli zaobserwowane odległości na dwie połowy. W sprawach trwających ponad dobę liczymy dystans od miejsca wejścia do miejsca odnalezienia, także gdy upłynęło wiele dni.</p>
+        </div>
+        <div>
+          <h3>Kalibracja</h3>
+          <p>W odcinku q50 spodziewamy się 50% odnalezień. Mapa pokazuje odchylenie od tego celu w punktach procentowych. W tabeli widać rzeczywiste udziały dla q50, q75 i q90.</p>
+        </div>
+        <div>
+          <h3>CRPS i Log</h3>
+          <p>CRPS mierzy błąd prognozy całego rozkładu odległości w kilometrach. Log ocenia, ile prawdopodobieństwa model przypisał obserwacji. W obu miarach lepszy jest niższy wynik.</p>
+        </div>
+      </div>
+      <p class="atlas-caption">Granice i osie rzek są poglądowe. Mapa pokazuje zasięg badań i nie wyznacza miejsc poszukiwań. Przy liczbie zbiorników od jednego do czterech wyświetlamy „&lt;5”.</p>
+      <div class="btn-row no-print">
+        <a class="btn" href="/#wiarygodnosc">Wyniki i przedziały ufności</a>
+        <a class="btn" href="/assets/data/validation.json?v=28" download>Pobierz statystyki zbiorcze (JSON)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div>River-SAR · Atlas rzek · Granice i rzeki z <a href="https://www.naturalearthdata.com/">Natural Earth</a> w skali 1 : 10 000 000.</div>
+      <div id="pwaStatus" class="no-print" role="status">Sprawdzanie pracy bez sieci…</div>
+    </div>
+  </footer>
+
+  <script src="/assets/rsar-core.js?v=28"></script>
+  <script src="/assets/validation-geography.js?v=28"></script>
+  <script src="/assets/validation-map.js?v=28"></script>
+  <script src="/assets/atlas.js?v=28"></script>
+</body>
+</html>

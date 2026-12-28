@@ -1,0 +1,21 @@
+name: River-SAR
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Kontrola plików publicznych i indeksu
+        run: node --test tests/repo-privacy.test.mjs
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm test

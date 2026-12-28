@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Cytując silnik River-SAR, podaj jego wersję i skrót SHA-256. Przy wynikach wskaż również horyzont i zbiór oceny."
+title: "River-SAR 2.0 — probabilistyczny model odległości odnalezienia w rzece"
+authors:
+  - name: "River-SAR contributors"
+version: "2.0"
+date-released: "2026-12-27"
+url: "https://riversar.org/"
+license: MIT
+abstract: >-
+  River-SAR estimates the downstream distribution of recovery distance conditional
+  on eventual recovery. This release documents the production engine and its
+  comparison with candidate 2.2e in a seven-country blind validation.
+  Only aggregated results of that validation are public.
+keywords:
+  - hydrology
+  - search and rescue
+  - probabilistic forecasting
+  - calibration
+  - river drift

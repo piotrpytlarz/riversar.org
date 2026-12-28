@@ -1,0 +1,177 @@
+/* Atlas rzek uses the front page map unchanged, with the numerical comparison
+   below it. On small screens the same column selector governs both samples. */
+.atlas-intro {
+  display: flex;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: clamp(1.15rem, 2.4vw, 2rem) 0;
+}
+.atlas-intro .kicker { margin-bottom: .28rem; }
+.atlas-intro h1 { margin-bottom: .28rem; }
+.atlas-intro p:last-child {
+  font-size: 1.08rem;
+  color: var(--ink-2);
+  margin: 0;
+  display: flex;
+  gap: .3rem 1.3rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.atlas-intro a { font-weight: 600; font-size: .96rem; }
+.atlas-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.7rem;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.atlas-totals div { padding-left: 1rem; border-left: 3px solid var(--water-550); }
+.atlas-totals div + div { border-color: var(--teal); }
+.atlas-totals dt { color: var(--ink-2); font-weight: 540; font-size: .96rem; }
+.atlas-totals dd { font-weight: 660; margin: 0; font-size: 1.3rem; letter-spacing: -.02em; }
+#validationMap { scroll-margin-block-start: .5rem; }
+.atlas-results, .atlas-reading { border-top: 1px solid var(--rule); padding-top: 2rem; margin-top: 1rem; }
+.atlas-description { color: var(--ink-2); font-size: 1.06rem; max-width: 90ch; margin-bottom: 1.15rem; }
+.atlas-caption { color: var(--ink-2); font-size: .94rem; margin: .9rem 0 1.5rem; }
+.atlas-switch { display: none; }
+.atlas-table { table-layout: fixed; font-variant-numeric: tabular-nums; font-size: .96rem; }
+.atlas-table td, .atlas-table th {
+  vertical-align: middle;
+  text-align: right;
+  font-size: inherit;
+  line-height: 1.3;
+  padding: .38rem .48rem;
+  border: none;
+  white-space: nowrap;
+}
+.atlas-table thead th { padding-block: .7rem; font-size: .9rem; }
+.atlas-table thead th:first-child, .atlas-table th[scope="rowgroup"] {
+  width: 18%;
+  text-align: left;
+  white-space: normal;
+  padding-left: 1rem;
+}
+.atlas-table thead th.version { width: 7%; }
+.atlas-table .version { text-align: center; }
+.atlas-table td:last-child, .atlas-table thead th:last-child { padding-right: 1rem; }
+.atlas-table tbody, .atlas-table tfoot { border-top: 1px solid var(--rule); }
+.atlas-table tbody:hover, .atlas-table tbody:focus-within { background: var(--surface-2); }
+.atlas-table tfoot { font-weight: 650; background: color-mix(in srgb, var(--water-550) 7%, var(--surface)); }
+.atlas-table tr:first-child th[scope="row"] { color: var(--water-550); }
+.atlas-table tr:last-child th[scope="row"] { color: var(--teal); }
+.atlas-pick {
+  color: var(--link);
+  padding: .2rem 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  min-height: 2.75rem;
+}
+.atlas-pick:hover { text-decoration: underline; text-underline-offset: .15em; }
+.atlas-pick span { font-size: .9em; margin-left: .18rem; }
+.atlas-base { border-left: 3px solid var(--teal); padding-left: 1.2rem; margin-block: 2.3rem; }
+.atlas-base h3 { font-size: 1.5rem; letter-spacing: -.015em; }
+.atlas-reading { padding-bottom: 2rem; }
+.atlas-reading h2 { margin-bottom: 1.3rem; }
+.atlas-reading .cols { gap: 1.6rem; }
+.atlas-reading .cols p { margin: 0; color: var(--ink-2); line-height: 1.5; }
+.atlas-reading .atlas-caption { padding-top: 1.1rem; border-top: 1px solid var(--rule); margin-top: 1.25rem; }
+
+@media screen and (max-height: 53rem) {
+  @container article (min-width: 56.1rem) {
+    .atlas-intro { padding-block: .85rem; }
+    .atlas-intro h1 { font-size: 2.4rem; }
+    .vm-tools { padding-block: .4rem; }
+    .vm-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .vm-side { padding: 1rem 1.4rem; }
+  }
+}
+@media screen {
+  @container masthead (max-width: 22rem) {
+    .parts { gap: .35rem; }
+    .parts a { font-size: .79rem; }
+  }
+  @container article (max-width: 66rem) {
+    .atlas-table thead th span { display: block; }
+    .atlas-intro { gap: .85rem 1rem; }
+    .atlas-totals { gap: .75rem; }
+    .atlas-totals dd { font-size: 1.14rem; }
+  }
+  @container article (max-width: 56rem) {
+    .atlas-totals { width: 100%; gap: .6rem 1rem; }
+    .atlas-totals div { padding-left: .75rem; }
+    .atlas-base { border: none; padding: 0; }
+    .atlas-base h3 { font-size: 1.32rem; }
+    .atlas-base .kicker { border-left: 3px solid var(--teal); padding-left: .5rem; }
+    .atlas-switch {
+      display: grid;
+      gap: .18rem;
+      grid-template-columns: repeat(3, 1fr);
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      padding: .2rem;
+      margin-bottom: .6rem;
+    }
+    .atlas-switch button {
+      font: inherit;
+      font-weight: 600;
+      font-size: .93rem;
+      cursor: pointer;
+      border: none;
+      color: var(--ink-2);
+      background: none;
+      border-radius: 6px;
+      min-height: 2.75rem;
+      padding: .35rem;
+    }
+    .atlas-switch [aria-pressed="true"] { color: var(--surface); background: var(--ink); }
+    .atlas-results:not([data-view="scores"]) .scores,
+    .atlas-results:not([data-view="coverage"]) .coverage,
+    .atlas-results:not([data-view="sample"]) .sample,
+    .atlas-results[data-view="sample"] .version,
+    .atlas-results[data-view="sample"] tr:nth-child(2) { display: none; }
+    .atlas-table thead th:first-child { width: 30%; }
+    .atlas-table thead th.version { width: 15%; }
+    .atlas-table thead th span { display: inline; }
+    .atlas-reading .cols { gap: 1rem; }
+  }
+  @container article (max-width: 32rem) {
+    .atlas-intro .kicker { font-size: .67rem; letter-spacing: .035em; }
+    .atlas-intro p:last-child { font-size: 1rem; line-height: 1.25; }
+    .atlas-totals { gap: .4rem; }
+    .atlas-totals div { flex: 1; padding-left: .45rem; }
+    .atlas-totals dt { font-size: .85rem; }
+    .atlas-totals dd { font-size: clamp(.88rem, 4.55cqi, 1.1rem); }
+    .atlas-table, .atlas-table thead th { font-size: clamp(.79rem, 4.2cqi, .96rem); }
+    .atlas-table th, .atlas-table td { padding-inline: .22rem; }
+    .atlas-table thead th:first-child, .atlas-table th[scope="rowgroup"] { padding-left: .48rem; }
+    .atlas-table td:last-child, .atlas-table thead th:last-child { padding-right: .48rem; }
+    .atlas-table thead th span { display: block; }
+    .atlas-switch button { font-size: .85rem; }
+    .atlas-description { font-size: 1rem; }
+  }
+}
+@media print {
+  .atlas-intro { padding: .25rem 0 1rem; }
+  .atlas-intro h1 { font-size: 22pt; }
+  .atlas-totals dd { font-size: 11pt; }
+  .atlas-totals dt, .atlas-intro p:last-child, .map-proof { font-size: 9pt; }
+  .atlas-results { break-before: page; margin: 0; padding: 0; border-top: none; }
+  .atlas-results h2, .atlas-reading h2 { font-size: 16pt; }
+  .atlas-base h3, .atlas-reading h3 { font-size: 12pt; }
+  .atlas-base { padding-left: .5rem; margin-block: 1rem; break-inside: avoid; }
+  .atlas-table, .atlas-table thead th { font-size: 8pt; }
+  .atlas-table td, .atlas-table th { padding: .18rem .25rem; }
+  .atlas-table tbody, .atlas-table tfoot { break-inside: avoid; }
+  .atlas-table thead th span { display: block; }
+  .atlas-pick { min-height: 0; color: inherit; }
+  .atlas-pick span { display: none; }
+  .atlas-caption, .atlas-description { font-size: 9pt; }
+  .atlas-reading { break-inside: avoid; padding-top: 1rem; }
+  .atlas-reading .cols { grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "River-SAR: poszukiwania w rzece",
+  "short_name": "River-SAR",
+  "description": "Kalkulator River-SAR 2.0 i atlas zbiorczych wyników walidacji. Działa bez sieci po pierwszym otwarciu.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f8fa",
+  "theme_color": "#0c2d40",
+  "lang": "pl"
+}

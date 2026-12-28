@@ -1,0 +1,13 @@
+# Strona nie ma być w wynikach wyszukiwania. Zakaz indeksowania podają: nagłówek X-Robots-Tag
+# wysyłany przez Worker (src/index.ts) i znacznik meta robots w każdej stronie.
+# Wyszukiwarki muszą móc pobrać stronę, żeby ten zakaz zobaczyć. Gdyby robots.txt zabraniał im wejścia,
+# sam adres mógłby trafić do wyników na podstawie odnośników z innych stron.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: YandexBot
+Allow: /
+
+# Pozostałe roboty: zakaz wejścia.
+User-agent: *
+Disallow: /

@@ -1,0 +1,17 @@
+# Skrypty, reguły wykluczeń i hooki wymagają LF, także z core.autocrlf.
+* text=auto eol=lf
+# Zachowaj dokładne bajty materiałów z przypiętymi skrótami, w tym CSV z CRLF.
+dist/downloads/** -text
+dist/assets/vendor/** -text
+dist/assets/data/** -text
+dist/assets/rsar-engine*.js -text
+dist/assets/validation-geography.js -text
+prompty/*.json -text
+tests/*-wzorzec.json -text
+*.woff2 binary
+*.bin binary
+# Nie formatuj plików zewnętrznych ani wygenerowanych definicji Workera.
+dist/assets/vendor/** linguist-vendored -whitespace
+worker-configuration.d.ts linguist-generated -whitespace
+dist/downloads/*.csv whitespace=cr-at-eol
+dist/assets/validation-geography.js linguist-generated

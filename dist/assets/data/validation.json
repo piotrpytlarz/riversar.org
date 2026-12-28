@@ -1,0 +1,661 @@
+{
+ "opis": "Porównanie 2.2e i 2.0 w siedmiu krajach, 27.12.2026. Publikacja zbiorcza z ograniczeniem małych liczebności zbiorników.",
+ "polityka_danych": "Indywidualne rekordy 137 spraw ślepego testu pozostają niepubliczne (wstrzymane przed publikacją na stronie i na GitHubie), aby zachować czystość zbioru testowego.",
+ "zamrozenie_sha256": {
+  "rsar_2_0_zamrozenie": "a48d8f977151e4098c1b2b921de2a8d34a81610779520d794fbec3988b1c2b07",
+  "rsar_2_0_silnik_strony": "0e9ef1a8cf955ee97e99148402f5827775b83e36ad600b8e4cecf6ce436edf52",
+  "rsar_2_1_zamrozenie": "faa1ad8baaa596bf236fb518de39a9f9d841394185de5d9d628efec784fc1ec4",
+  "rsar_2_2_zamrozenie": "81edfe49bc2320698b7fda31c1cac235a3efee9ace08cfd4c53d2dfc876200f9",
+  "rsar_2_2_kiedy": "2026-12-27T20:00:33+01:00",
+  "rsar_2_2_parametry": "3e0ec7657640512febc1199b5df2b714f1ca490cc2a40138d92e69f20d09f8b2",
+  "rsar_2_2_protokol": "b0b8fff3575a5474c75458847fb77aff7822957c20e592bef15906a1f48f84b3",
+  "slepy_test_sprawy_zamkniete_sha256": "e06b6ff89cd7eeb8253c72ae58150361fad8a38b57002839e1e36a98dc0f1f3c",
+  "slepy_test_wejscia_sha256": "02544570441fb1e7385db7d49b33e372ce4c72101b25eabba2696e4e487775e2",
+  "slepy_test_prognozy_sha256": "7bebffdf17ffa7b213b2117fc4c6ce72a9d0f446dc36f2e3d656cb5a2a8fe34a",
+  "slepy_test_wynik_sha256": "99781154d9a7036028d74b0029bbef882a66ba78faf2a0c78ac8013f66a81010"
+ },
+ "zbior_uczacy_2_2_global_341": {
+  "n_spraw": 341,
+  "suma_wag": 335.0,
+  "n_rzek": 135,
+  "n_polska": 205,
+  "n_rzek_polska": 59,
+  "n_zagranica": 136,
+  "n_zbiornikow": 26,
+  "loro_1d_n": 237,
+  "loro_1d_2_0": {
+   "crps_km": 5.674,
+   "log_bit": 3.173,
+   "do_q50_proc": 60.1,
+   "do_q75_proc": 83.0,
+   "do_q90_proc": 95.0
+  },
+  "loro_1d_2_2e": {
+   "crps_km": 5.606,
+   "log_bit": 3.213,
+   "do_q50_proc": 46.8,
+   "do_q75_proc": 71.3,
+   "do_q90_proc": 89.0
+  },
+  "loro_1d_polska_140": {
+   "2_0": {
+    "crps_km": 5.057,
+    "log_bit": 3.11,
+    "do_q50_proc": 60.3,
+    "do_q75_proc": 83.5,
+    "do_q90_proc": 94.5
+   },
+   "2_2e": {
+    "crps_km": 4.917,
+    "log_bit": 3.191,
+    "do_q50_proc": 45.6,
+    "do_q75_proc": 71.0,
+    "do_q90_proc": 90.1
+   }
+  }
+ },
+ "slepy_test_7_krajow_ogolem": {
+  "n_spraw": 137,
+  "suma_wag": 133.0,
+  "n_rzek": 76,
+  "n_zbiornikow": 17,
+  "n_ponad_1_dobe": 91,
+  "n_rzek_ponad_1_dobe": 48,
+  "zgodnosc_odczytu1_i_odczytu2_bez_sporu_proc": 89.3,
+  "mediana_obs_wszystkie_km": 1.0,
+  "mediana_obs_ponad_1_dobe_km": 3.31,
+  "do_1_km_proc": 54.5,
+  "do_15_km_proc": 91.2,
+  "pytanie_glowne_1d": {
+   "n": 91,
+   "n_rzek": 48,
+   "werdykt_wdrozeniowy_strony": "2.0",
+   "2_0": {
+    "do_q50_proc": [
+     51.1,
+     39.4,
+     62.5
+    ],
+    "do_q75_proc": [
+     80.3,
+     72.1,
+     87.8
+    ],
+    "do_q90_proc": [
+     93.2,
+     87.3,
+     97.7
+    ],
+    "werdykt_K1o": "zgodne (50%, 75% i 90% naraz)",
+    "crps_km": [
+     5.602,
+     2.863,
+     8.237
+    ],
+    "log_bit": [
+     3.053,
+     2.898,
+     3.162
+    ]
+   },
+   "2_2e": {
+    "do_q50_proc": [
+     43.2,
+     31.5,
+     57.7
+    ],
+    "do_q75_proc": [
+     54.5,
+     43.5,
+     65.9
+    ],
+    "do_q90_proc": [
+     87.1,
+     80.1,
+     95.1
+    ],
+    "werdykt_P1_q50": "zgodne",
+    "crps_km": [
+     5.873,
+     2.585,
+     9.068
+    ],
+    "crps_wobec_bez_modelu_km": [
+     -0.328,
+     -0.552,
+     -0.06
+    ],
+    "werdykt_crps_wobec_bez_modelu": "wykazane",
+    "log_bit": [
+     3.098,
+     2.918,
+     3.248
+    ]
+   },
+   "roznica_2_2_minus_2_0": {
+    "crps_km": [
+     0.271,
+     -0.351,
+     1.034
+    ],
+    "log_bit": [
+     0.045,
+     -0.099,
+     0.161
+    ],
+    "istotna_roznica": false
+   }
+  },
+  "czas_znany_137": {
+   "2_2e": {
+    "crps_km": 3.978,
+    "crps_vs_bez_modelu": [
+     -0.55,
+     -0.788,
+     -0.321
+    ],
+    "log_bit": 2.873,
+    "pokrycie_50_80_90": [
+     49.1,
+     76.4,
+     90.0
+    ],
+    "ponizej_q05_proc": 5.3,
+    "powyzej_q95_proc": 4.8
+   },
+   "2_0": {
+    "crps_km": 4.142,
+    "crps_vs_bez_modelu": [
+     -0.386,
+     -1.021,
+     0.09
+    ],
+    "log_bit": 3.049,
+    "pokrycie_50_80_90": [
+     46.4,
+     74.4,
+     85.0
+    ],
+    "ponizej_q05_proc": 14.3,
+    "powyzej_q95_proc": 0.8
+   },
+   "bez_modelu": {
+    "crps_km": 4.528,
+    "log_bit": 2.916
+   }
+  },
+  "rezimy_fizyczne_1d": {
+   "zbiornik_zaporowy": {
+    "n": 10,
+    "n_rzek": 7,
+    "mediana_obs_km": 0.3,
+    "2_2e": {
+     "crps_km": 0.72,
+     "log_bit": 2.521,
+     "q50_q75_q90": [
+      80.0,
+      90.0,
+      90.0
+     ]
+    },
+    "2_0": {
+     "crps_km": 2.26,
+     "log_bit": 3.112,
+     "q50_q75_q90": [
+      80.0,
+      100.0,
+      100.0
+     ]
+    },
+    "redukcja_bledu_crps_proc": 68.1
+   },
+   "tylko_rzeka_plynaca": {
+    "n": 81,
+    "n_rzek": 45,
+    "mediana_obs_km": 4.0,
+    "2_2e": {
+     "crps_km": 6.534,
+     "log_bit": 3.172,
+     "q50_q75_q90": [
+      38.5,
+      50.0,
+      86.8
+     ]
+    },
+    "2_0": {
+     "crps_km": 6.03,
+     "log_bit": 3.045,
+     "q50_q75_q90": [
+      47.4,
+      77.8,
+      92.3
+     ]
+    }
+   }
+  }
+ },
+ "kraje_mapa_7_sasiadow": [
+  {
+   "kod": "CZ",
+   "nazwa_pl": "Czechy",
+   "zakres": "Dorzecza Wełtawy, Łaby, Morawy, Dyji, Ohře, Berounki i czeskiej Odry",
+   "n_wszystkie": 23,
+   "n_rzek_wszystkie": 14,
+   "n_zbiornikow": 7,
+   "mediana_wszystkie_km": 0.59,
+   "n_ponad_1d": 15,
+   "n_rzek_ponad_1d": 10,
+   "mediana_ponad_1d_km": 1.0,
+   "rsar_2_0_1d": {
+    "q50": 53.3,
+    "q75": 66.7,
+    "q90": 93.3,
+    "crps_km": 2.875,
+    "log_bit": 2.902
+   },
+   "rsar_2_2_1d": {
+    "q50": 53.3,
+    "q75": 53.3,
+    "q90": 86.7,
+    "crps_km": 2.439,
+    "log_bit": 2.793
+   }
+  },
+  {
+   "kod": "SK",
+   "nazwa_pl": "Słowacja",
+   "zakres": "Dunaj, Wag, Hron, Hornád, Orawa, Laborec, Ondava, Ipeľ, Slaná, Topľa",
+   "n_wszystkie": 18,
+   "n_rzek_wszystkie": 12,
+   "n_zbiornikow": "<5",
+   "mediana_wszystkie_km": 1.0,
+   "n_ponad_1d": 15,
+   "n_rzek_ponad_1d": 10,
+   "mediana_ponad_1d_km": 1.0,
+   "rsar_2_0_1d": {
+    "q50": 66.7,
+    "q75": 86.7,
+    "q90": 100.0,
+    "crps_km": 3.908,
+    "log_bit": 2.979
+   },
+   "rsar_2_2_1d": {
+    "q50": 53.3,
+    "q75": 73.3,
+    "q90": 86.7,
+    "crps_km": 3.905,
+    "log_bit": 2.974
+   }
+  },
+  {
+   "kod": "HU",
+   "nazwa_pl": "Węgry",
+   "zakres": "Dunaj, Mosoni-Duna, Cisa (Tisza), Raba, Sajó, Hármas-Körös, Maros, Hornád/Hernád",
+   "n_wszystkie": 20,
+   "n_rzek_wszystkie": 9,
+   "n_zbiornikow": "<5",
+   "mediana_wszystkie_km": 4.31,
+   "n_ponad_1d": 16,
+   "n_rzek_ponad_1d": 8,
+   "mediana_ponad_1d_km": 4.78,
+   "rsar_2_0_1d": {
+    "q50": 42.9,
+    "q75": 61.9,
+    "q90": 85.7,
+    "crps_km": 9.19,
+    "log_bit": 3.169
+   },
+   "rsar_2_2_1d": {
+    "q50": 28.6,
+    "q75": 50.0,
+    "q90": 83.3,
+    "crps_km": 10.757,
+    "log_bit": 3.378
+   }
+  },
+  {
+   "kod": "AT",
+   "nazwa_pl": "Austria",
+   "zakres": "Dunaj (w tym Donaukanal i Neue Donau), Inn, Salzach, Drawa (Drau), Mura (Mur), Enns, Traun, Kamp",
+   "n_wszystkie": 20,
+   "n_rzek_wszystkie": 13,
+   "n_zbiornikow": "<5",
+   "mediana_wszystkie_km": 2.08,
+   "n_ponad_1d": 14,
+   "n_rzek_ponad_1d": 7,
+   "mediana_ponad_1d_km": 3.31,
+   "rsar_2_0_1d": {
+    "q50": 50.0,
+    "q75": 92.9,
+    "q90": 92.9,
+    "crps_km": 10.677,
+    "log_bit": 3.196
+   },
+   "rsar_2_2_1d": {
+    "q50": 35.7,
+    "q75": 42.9,
+    "q90": 78.6,
+    "crps_km": 11.649,
+    "log_bit": 3.288
+   }
+  },
+  {
+   "kod": "DE-E",
+   "nazwa_pl": "Wschodnie Niemcy",
+   "kraje_zwiazkowe": [
+    "Berlin",
+    "Brandenburg",
+    "Sachsen",
+    "Sachsen-Anhalt",
+    "Thüringen",
+    "Mecklenburg-Vorpommern"
+   ],
+   "zakres": "Łaba (Elbe), Soława (Saale), Sprewa (Spree), Hawela (Havel), Biała Elstera, Freiberger Mulde, Odra graniczna, Warnow",
+   "n_wszystkie": 15,
+   "n_rzek_wszystkie": 8,
+   "n_zbiornikow": "<5",
+   "mediana_wszystkie_km": 0.3,
+   "n_ponad_1d": 12,
+   "n_rzek_ponad_1d": 7,
+   "mediana_ponad_1d_km": 0.3,
+   "rsar_2_0_1d": {
+    "q50": 66.7,
+    "q75": 91.7,
+    "q90": 100.0,
+    "crps_km": 2.839,
+    "log_bit": 3.132
+   },
+   "rsar_2_2_1d": {
+    "q50": 66.7,
+    "q75": 75.0,
+    "q90": 100.0,
+    "crps_km": 2.376,
+    "log_bit": 2.929
+   }
+  },
+  {
+   "kod": "LT",
+   "nazwa_pl": "Litwa",
+   "zakres": "Niemen (Nemunas, w tym Atmata i Kauno marios), Wilia (Neris), Niewiaża, Szeszupa, Święta (Šventoji), Jūra, Venta, Danė",
+   "n_wszystkie": 18,
+   "n_rzek_wszystkie": 10,
+   "n_zbiornikow": "<5",
+   "mediana_wszystkie_km": 0.65,
+   "n_ponad_1d": 9,
+   "n_rzek_ponad_1d": 4,
+   "mediana_ponad_1d_km": 5.19,
+   "rsar_2_0_1d": {
+    "q50": 29.4,
+    "q75": 76.5,
+    "q90": 76.5,
+    "crps_km": 5.349,
+    "log_bit": 3.089
+   },
+   "rsar_2_2_1d": {
+    "q50": 29.4,
+    "q75": 41.2,
+    "q90": 76.5,
+    "crps_km": 5.493,
+    "log_bit": 3.296
+   }
+  },
+  {
+   "kod": "RO",
+   "nazwa_pl": "Rumunia",
+   "zakres": "Dunaj (Dunărea), Marusza (Mureș), Aluta (Olt), Seret (Siret), Prut, Somusz (Someș), Jiu, Argeș, Jałomica, Crișul Repede, Mołdawa",
+   "n_wszystkie": 23,
+   "n_rzek_wszystkie": 16,
+   "n_zbiornikow": "<5",
+   "mediana_wszystkie_km": 1.5,
+   "n_ponad_1d": 10,
+   "n_rzek_ponad_1d": 8,
+   "mediana_ponad_1d_km": 5.63,
+   "rsar_2_0_1d": {
+    "q50": 36.8,
+    "q75": 89.5,
+    "q90": 100.0,
+    "crps_km": 3.528,
+    "log_bit": 2.895
+   },
+   "rsar_2_2_1d": {
+    "q50": 26.3,
+    "q75": 36.8,
+    "q90": 100.0,
+    "crps_km": 3.45,
+    "log_bit": 3.114
+   }
+  }
+ ],
+ "polska_karta_bazowa": {
+  "kod": "PL",
+  "rola": "Obszar kalibracyjny (LORO po 59 rzekach + 16 mostów operacyjnych IMGW-PIB)",
+  "nazwa_pl": "Polska",
+  "zakres": "Dorzecza Wisły, Odry, Warty, Narwi, Bugu, Sanu, Pilicy, Dunajca, Brdy i 50 innych rzek",
+  "n_wszystkie": 205,
+  "n_rzek_wszystkie": 59,
+  "n_zbiornikow": 26,
+  "mediana_wszystkie_km": 1.0,
+  "n_ponad_1d": 140,
+  "n_rzek_ponad_1d": 45,
+  "mediana_ponad_1d_km": 1.29,
+  "loro_2_0_1d": {
+   "q50": 60.3,
+   "q75": 83.5,
+   "q90": 94.5,
+   "crps_km": 5.057,
+   "log_bit": 3.11
+  },
+  "loro_2_2_1d": {
+   "q50": 45.6,
+   "q75": 71.0,
+   "q90": 90.1,
+   "crps_km": 4.917,
+   "log_bit": 3.191
+  }
+ },
+ "horyzonty_otwarte_slepy_test": [
+  {
+   "t_od_d": 0.25,
+   "n": 137,
+   "n_rzek": 76,
+   "rsar_2_0": {
+    "q50": 54.1,
+    "q75": 80.2,
+    "q90": 93.7,
+    "crps_km": 4.212,
+    "log_bit": 3.106
+   },
+   "rsar_2_2": {
+    "q50": 50.0,
+    "q75": 64.7,
+    "q90": 91.5,
+    "crps_km": 4.357,
+    "log_bit": 3.011
+   },
+   "delta_2_2_minus_2_0_crps": [
+    0.145,
+    -0.282,
+    0.619
+   ],
+   "delta_2_2_minus_2_0_log": [
+    -0.095,
+    -0.182,
+    -0.013
+   ]
+  },
+  {
+   "t_od_d": 0.5,
+   "n": 136,
+   "n_rzek": 75,
+   "rsar_2_0": {
+    "q50": 56.8,
+    "q75": 83.1,
+    "q90": 95.2,
+    "crps_km": 4.298,
+    "log_bit": 3.083
+   },
+   "rsar_2_2": {
+    "q50": 51.1,
+    "q75": 66.7,
+    "q90": 91.4,
+    "crps_km": 4.358,
+    "log_bit": 3.013
+   },
+   "delta_2_2_minus_2_0_crps": [
+    0.06,
+    -0.403,
+    0.564
+   ],
+   "delta_2_2_minus_2_0_log": [
+    -0.07,
+    -0.172,
+    0.023
+   ]
+  },
+  {
+   "t_od_d": 1.0,
+   "n": 91,
+   "n_rzek": 48,
+   "rsar_2_0": {
+    "q50": 51.1,
+    "q75": 80.3,
+    "q90": 93.2,
+    "crps_km": 5.602,
+    "log_bit": 3.053
+   },
+   "rsar_2_2": {
+    "q50": 43.2,
+    "q75": 54.5,
+    "q90": 87.1,
+    "crps_km": 5.873,
+    "log_bit": 3.098
+   },
+   "delta_2_2_minus_2_0_crps": [
+    0.271,
+    -0.351,
+    1.034
+   ],
+   "delta_2_2_minus_2_0_log": [
+    0.045,
+    -0.099,
+    0.161
+   ]
+  },
+  {
+   "t_od_d": 2.0,
+   "n": 68,
+   "n_rzek": 37,
+   "rsar_2_0": {
+    "q50": 51.5,
+    "q75": 79.8,
+    "q90": 90.9,
+    "crps_km": 6.152,
+    "log_bit": 3.138
+   },
+   "rsar_2_2": {
+    "q50": 43.9,
+    "q75": 67.2,
+    "q90": 88.9,
+    "crps_km": 6.288,
+    "log_bit": 3.115
+   },
+   "delta_2_2_minus_2_0_crps": [
+    0.136,
+    -0.469,
+    1.087
+   ],
+   "delta_2_2_minus_2_0_log": [
+    -0.022,
+    -0.169,
+    0.103
+   ]
+  },
+  {
+   "t_od_d": 3.0,
+   "n": 57,
+   "n_rzek": 33,
+   "rsar_2_0": {
+    "q50": 47.3,
+    "q75": 77.6,
+    "q90": 90.9,
+    "crps_km": 6.582,
+    "log_bit": 3.174
+   },
+   "rsar_2_2": {
+    "q50": 43.6,
+    "q75": 66.1,
+    "q90": 90.3,
+    "crps_km": 6.789,
+    "log_bit": 3.125
+   },
+   "delta_2_2_minus_2_0_crps": [
+    0.207,
+    -0.498,
+    1.2
+   ],
+   "delta_2_2_minus_2_0_log": [
+    -0.049,
+    -0.222,
+    0.088
+   ]
+  },
+  {
+   "t_od_d": 5.0,
+   "n": 43,
+   "n_rzek": 30,
+   "rsar_2_0": {
+    "q50": 45.6,
+    "q75": 70.4,
+    "q90": 88.0,
+    "crps_km": 7.214,
+    "log_bit": 3.169
+   },
+   "rsar_2_2": {
+    "q50": 43.2,
+    "q75": 62.4,
+    "q90": 87.2,
+    "crps_km": 7.69,
+    "log_bit": 3.172
+   },
+   "delta_2_2_minus_2_0_crps": [
+    0.476,
+    -0.469,
+    1.689
+   ],
+   "delta_2_2_minus_2_0_log": [
+    0.003,
+    -0.147,
+    0.135
+   ]
+  },
+  {
+   "t_od_d": 7.0,
+   "n": 34,
+   "n_rzek": 26,
+   "rsar_2_0": {
+    "q50": 39.0,
+    "q75": 66.0,
+    "q90": 88.0,
+    "crps_km": 8.057,
+    "log_bit": 3.073
+   },
+   "rsar_2_2": {
+    "q50": 36.0,
+    "q75": 63.0,
+    "q90": 87.0,
+    "crps_km": 8.891,
+    "log_bit": 3.131
+   },
+   "delta_2_2_minus_2_0_crps": [
+    0.834,
+    -0.331,
+    2.355
+   ],
+   "delta_2_2_minus_2_0_log": [
+    0.058,
+    -0.083,
+    0.188
+   ]
+  }
+ ]
+}
